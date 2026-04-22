@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="logo.png">
+  <title>La Cave – La Treille de Marcel | Caviste indépendant Sud-Ouest</title>
+  <meta name="description" content="Découvrez l'histoire de La Treille de Marcel : 15 ans de passion pour les vins de petits producteurs, bio et naturels, dans le Sud-Ouest." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rouge:        #6B1A2A;
+      --rouge-sombre: #430F1A;
+      --rouge-clair:  #8E3043;
+      --or:           #C4933F;
+      --or-clair:     #D9AF6A;
+      --beige:        #F4EEE0;
+      --beige-fonce:  #E3D9C6;
+      --creme:        #FAF7F0;
+      --bois:         #7A5C38;
+      --texte:        #2C1A0E;
+      --texte-moyen:  #5C3D28;
+      --texte-leger:  #9C7A5A;
+      --blanc:        #FFFFFF;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'Raleway', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--creme); color: var(--texte); line-height: 1.7; font-size: 16px; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+
+    /* ── BOUTONS ── */
+    .btn-rouge {
+      display: inline-block; background: var(--rouge); color: var(--blanc);
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      padding: 15px 36px; border: none; cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-rouge:hover { background: var(--rouge-sombre); transform: translateY(-2px); }
+    .btn-vide {
+      display: inline-block; background: transparent; color: var(--rouge);
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      padding: 13px 34px; border: 1.5px solid var(--rouge); cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .btn-vide:hover { background: var(--rouge); color: var(--blanc); }
+
+    /* ── TYPO PARTAGÉE ── */
+    .etiquette {
+      display: inline-block; font-family: var(--sans);
+      font-size: 10px; font-weight: 600; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--or); margin-bottom: 14px;
+    }
+    .titre-section {
+      font-family: var(--serif); font-size: clamp(30px, 4vw, 46px);
+      font-weight: 600; color: var(--rouge-sombre); line-height: 1.15; margin-bottom: 18px;
+    }
+    .sous-titre { font-size: 16px; color: var(--texte-moyen); line-height: 1.75; margin-bottom: 36px; }
+    .sep { display: flex; align-items: center; gap: 14px; margin-bottom: 44px; }
+    .sep::before, .sep::after { content:''; flex:1; height:1px; background: var(--or); opacity:.35; }
+    .sep-inner { font-family: var(--serif); font-size: 18px; color: var(--or); font-style: italic; white-space: nowrap; }
+
+    /* ════════════════════════
+       HEADER
+    ════════════════════════ */
+    header {
+      position: fixed; top:0; left:0; right:0; z-index:100;
+      background: rgba(250,247,240,0.97); border-bottom: 1px solid var(--beige-fonce);
+      backdrop-filter: blur(10px);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+    .logo-link { display: flex; align-items: center; gap: 13px; }
+    .logo-mark {
+      width: 40px; height: 40px; border: 1.5px solid var(--rouge);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .logo-mark svg { width: 22px; height: 22px; }
+    .logo-words { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-words strong { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--rouge-sombre); letter-spacing: .02em; }
+    .logo-words span { font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--texte-leger); }
+    nav ul { display:flex; gap:4px; list-style:none; }
+    nav ul a { font-size: 13px; font-weight: 500; color: var(--texte-moyen); padding: 8px 16px; letter-spacing: .04em; transition: color .2s; }
+    nav ul a:hover, nav ul a[aria-current="page"] { color: var(--rouge); }
+    nav ul a[aria-current="page"] { font-weight: 600; }
+    .burger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; }
+    .burger span { display:block; width:24px; height:1.5px; background:var(--rouge-sombre); }
+    .mobile-menu {
+      display:none; position:fixed; top:74px; left:0; right:0;
+      background:var(--creme); border-bottom:1px solid var(--beige-fonce);
+      padding:20px 28px 28px; z-index:99;
+    }
+    .mobile-menu.open { display:block; }
+    .mobile-menu a { display:block; font-size:16px; color:var(--texte); padding:13px 0; border-bottom:1px solid var(--beige-fonce); }
+    .mobile-menu .btn-rouge { margin-top:20px; width:100%; text-align:center; }
+
+    /* ════════════════════════
+       HERO PAGE INTÉRIEURE
+    ════════════════════════ */
+    .page-hero {
+      margin-top: 74px;
+      height: 520px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* Double overlay : sombre global + dégradé en bas pour le texte */
+    .page-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(67, 15, 26, 0.45);
+      z-index: 1;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        transparent 30%,
+        rgba(67,15,26,0.7) 100%
+      );
+      z-index: 2;
+    }
+    .page-hero-content {
+      position: absolute;
+      bottom: 60px; left: 0; right: 0;
+      z-index: 3;
+      text-align: center;
+    }
+    .page-hero-content .etiquette { color: var(--or-clair); }
+    .page-hero-titre {
+      font-family: var(--serif);
+      font-size: clamp(42px, 6vw, 76px);
+      font-weight: 600;
+      color: var(--blanc);
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+    .page-hero-titre em { font-style: italic; color: var(--or-clair); }
+    .page-hero-sous {
+      font-size: 16px;
+      color: rgba(244,238,224,0.82);
+      font-weight: 300;
+      letter-spacing: .04em;
+    }
+
+    /* Fil d'Ariane */
+    .breadcrumb {
+      position: absolute; top: 24px; left: 0; right: 0;
+      z-index: 3;
+    }
+    .breadcrumb-inner {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; color: rgba(244,238,224,0.6);
+      font-weight: 500; letter-spacing: .06em;
+    }
+    .breadcrumb-inner a { color: rgba(244,238,224,0.6); transition: color .2s; }
+    .breadcrumb-inner a:hover { color: var(--beige); }
+    .breadcrumb-sep { opacity: .5; }
+
+    /* ════════════════════════
+       INTRO : MARCEL EN CHIFFRES
+    ════════════════════════ */
+    .section-intro {
+      padding: 88px 0 80px;
+      background: var(--creme);
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 88px;
+      align-items: center;
+    }
+    .intro-texte p {
+      font-size: 17px; color: var(--texte-moyen);
+      line-height: 1.85; margin-bottom: 20px;
+    }
+    .intro-texte p:last-child { margin-bottom: 0; }
+    .intro-texte p strong {
+      font-family: var(--serif);
+      font-size: 19px; font-weight: 600;
+      color: var(--rouge-sombre);
+    }
+
+    /* Grille chiffres clés */
+    .chiffres-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--beige-fonce);
+    }
+    .chiffre-item {
+      background: var(--blanc);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .chiffre-num {
+      font-family: var(--serif);
+      font-size: 52px; font-weight: 600;
+      color: var(--rouge); line-height: 1;
+    }
+    .chiffre-unite {
+      font-size: 14px; font-weight: 600;
+      letter-spacing: .06em; color: var(--or);
+      font-family: var(--sans);
+    }
+    .chiffre-label {
+      font-size: 13px; color: var(--texte-leger);
+      line-height: 1.5; margin-top: 4px;
+    }
+
+    /* ════════════════════════
+       TIMELINE : L'HISTOIRE
+    ════════════════════════ */
+    .section-histoire {
+      padding: 96px 0;
+      background: var(--beige);
+    }
+    .histoire-head { text-align: center; margin-bottom: 72px; }
+
+    .timeline {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    /* Ligne centrale verticale */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: var(--beige-fonce);
+      transform: translateX(-50%);
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 1fr 60px 1fr;
+      gap: 0;
+      margin-bottom: 56px;
+      align-items: start;
+    }
+    .tl-item:last-child { margin-bottom: 0; }
+
+    /* Colonnes gauche/droite */
+    .tl-gauche { padding-right: 40px; text-align: right; }
+    .tl-droite  { padding-left:  40px; }
+    .tl-vide    { /* colonne vide côté opposé */ }
+
+    /* Nœud central */
+    .tl-noeud {
+      display: flex; align-items: flex-start;
+      justify-content: center;
+      padding-top: 4px;
+    }
+    .tl-dot {
+      width: 14px; height: 14px;
+      border: 2px solid var(--or);
+      background: var(--blanc);
+      border-radius: 50%;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .tl-dot::after {
+      content: '';
+      position: absolute; top: 50%; left: 50%;
+      width: 6px; height: 6px;
+      background: var(--or);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .tl-annee {
+      font-family: var(--serif);
+      font-size: 13px; font-weight: 600;
+      letter-spacing: .10em;
+      color: var(--or); margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .tl-titre {
+      font-family: var(--serif);
+      font-size: 21px; font-weight: 600;
+      color: var(--rouge-sombre); line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .tl-texte {
+      font-size: 14px; color: var(--texte-moyen);
+      line-height: 1.75;
+    }
+
+    /* Alternance gauche / droite */
+    .tl-item.gauche .tl-gauche { order: 0; }
+    .tl-item.gauche .tl-noeud { order: 1; }
+    .tl-item.gauche .tl-droite { order: 2; }
+
+    .tl-item.droite .tl-gauche { order: 2; text-align: left; padding-right: 0; padding-left: 40px; }
+    .tl-item.droite .tl-noeud { order: 1; }
+    .tl-item.droite .tl-droite { order: 0; text-align: right; padding-left: 0; padding-right: 40px; }
+
+    /* ════════════════════════
+       SECTION PHILOSOPHIE / CITATION
+    ════════════════════════ */
+    .section-citation {
+      background: var(--rouge-sombre);
+      padding: 80px 0;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .section-citation::before {
+      content: '';
+      position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 600px;
+      border: 1px solid rgba(196,147,63,0.08);
+      border-radius: 50%;
+    }
+    .citation-guillemets {
+      font-family: var(--serif);
+      font-size: 96px; line-height: .6;
+      color: var(--or); opacity: .25;
+      margin-bottom: 12px;
+      position: relative; z-index: 2;
+    }
+    .citation-texte {
+      font-family: var(--serif);
+      font-size: clamp(22px, 3vw, 34px);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--beige);
+      line-height: 1.45;
+      max-width: 760px; margin: 0 auto 28px;
+      position: relative; z-index: 2;
+    }
+    .citation-auteur {
+      font-size: 12px; font-weight: 600;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--or-clair);
+      position: relative; z-index: 2;
+    }
+
+    /* ════════════════════════
+       SECTION ENGAGEMENTS
+    ════════════════════════ */
+    .section-engagements {
+      padding: 96px 0;
+      background: var(--creme);
+    }
+    .engage-head { text-align: center; margin-bottom: 64px; }
+
+    .engage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--beige-fonce);
+    }
+    .engage-card {
+      background: var(--blanc);
+      padding: 40px 32px;
+      display: flex; flex-direction: column; gap: 16px;
+      transition: box-shadow .25s;
+    }
+    .engage-card:hover {
+      box-shadow: 0 8px 36px rgba(107,26,42,0.10);
+      position: relative; z-index: 2;
+    }
+    .engage-icone {
+      width: 48px; height: 48px;
+      border: 1px solid var(--or);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .engage-icone svg { width: 20px; height: 20px; stroke: var(--or); fill: none; stroke-width: 1.7; }
+    .engage-titre {
+      font-family: var(--serif);
+      font-size: 21px; font-weight: 600;
+      color: var(--rouge-sombre); line-height: 1.2;
+    }
+    .engage-texte { font-size: 14px; color: var(--texte-moyen); line-height: 1.75; }
+    .engage-detail {
+      font-size: 12px; font-weight: 600;
+      color: var(--or); letter-spacing: .10em;
+      text-transform: uppercase; margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--beige-fonce);
+    }
+
+    /* ════════════════════════
+       GALERIE PHOTOS
+    ════════════════════════ */
+    .section-galerie {
+      padding: 96px 0;
+      background: var(--beige);
+    }
+    .galerie-head { text-align: center; margin-bottom: 56px; }
+
+    .galerie-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 260px 260px;
+      gap: 8px;
+    }
+    .galerie-item {
+      overflow: hidden;
+      position: relative;
+    }
+    .galerie-item.grande { grid-row: 1 / 3; }
+    .galerie-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .galerie-item:hover img { transform: scale(1.05); }
+
+    /* Légende survol */
+    .galerie-item::after {
+      content: attr(data-label);
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(67,15,26,0.7));
+      color: rgba(244,238,224,0.85);
+      font-size: 11px; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      padding: 32px 16px 14px;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .galerie-item:hover::after { opacity: 1; }
+
+    /* ════════════════════════
+       SECTION RÉGIONS / CARTE
+    ════════════════════════ */
+    .section-regions {
+      padding: 96px 0;
+      background: var(--creme);
+    }
+    .regions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 88px;
+      align-items: start;
+    }
+
+    .regions-liste {
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .region-item {
+      display: flex; align-items: center; gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--beige-fonce);
+      transition: background .2s;
+    }
+    .region-item:first-child { padding-top: 0; }
+    .region-item:last-child { border-bottom: none; }
+    .region-num {
+      font-family: var(--serif);
+      font-size: 32px; font-weight: 600;
+      color: var(--beige-fonce); line-height: 1;
+      flex-shrink: 0; width: 48px; text-align: right;
+    }
+    .region-info {}
+    .region-nom {
+      font-family: var(--serif);
+      font-size: 20px; font-weight: 600;
+      color: var(--rouge-sombre); margin-bottom: 4px;
+    }
+    .region-cepages { font-size: 13px; color: var(--texte-leger); }
+    .region-bar {
+      margin-left: auto;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .region-pourcent {
+      font-size: 12px; font-weight: 600;
+      color: var(--or); letter-spacing: .08em;
+    }
+    .region-jauge {
+      width: 60px; height: 3px;
+      background: var(--beige-fonce);
+      border-radius: 2px;
+      position: relative; overflow: hidden;
+    }
+    .region-jauge-fill {
+      position: absolute; left: 0; top: 0; bottom: 0;
+      background: var(--or);
+      border-radius: 2px;
+    }
+
+    /* Photo régions */
+    .regions-visuel { position: relative; }
+    .regions-photo {
+      width: 100%; height: 440px;
+      object-fit: cover;
+    }
+    .regions-photo-legende {
+      background: var(--blanc);
+      border-top: 3px solid var(--rouge);
+      padding: 20px 24px;
+    }
+    .regions-photo-legende strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 17px; font-weight: 600;
+      color: var(--rouge-sombre); margin-bottom: 4px;
+    }
+    .regions-photo-legende span { font-size: 13px; color: var(--texte-leger); }
+
+    /* ════════════════════════
+       CTA FINAL
+    ════════════════════════ */
+    .section-cta-final {
+      padding: 96px 0; background: var(--beige-fonce); text-align: center;
+    }
+    .cta-final-titre {
+      font-family: var(--serif); font-size: clamp(30px, 4vw, 48px);
+      font-weight: 600; color: var(--rouge-sombre); margin-bottom: 16px; line-height: 1.15;
+    }
+    .cta-final-sous { font-size: 17px; color: var(--texte-moyen); margin-bottom: 40px; }
+    .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ════════════════════════
+       FOOTER
+    ════════════════════════ */
+    footer { background: var(--rouge-sombre); color: rgba(244,238,224,0.7); padding: 64px 0 28px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 56px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer-desc { font-size: 13px; margin-top: 18px; line-height: 1.75; color: rgba(244,238,224,0.55); }
+    .footer-col h4 { font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--or-clair); margin-bottom: 18px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { font-size: 13px; margin-bottom: 10px; color: rgba(244,238,224,0.6); }
+    .footer-col ul a:hover { color: var(--beige); }
+    .footer-bas { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; font-size: 11px; color: rgba(244,238,224,0.35); flex-wrap: wrap; gap: 12px; }
+    .footer-bas a { color: rgba(244,238,224,0.45); }
+    .footer-bas a:hover { color: rgba(244,238,224,0.8); }
+
+    /* ════════════════════════
+       RESPONSIVE
+    ════════════════════════ */
+    @media (max-width: 1000px) {
+      .intro-grid { grid-template-columns: 1fr; gap: 52px; }
+      .chiffres-grid { grid-template-columns: repeat(4, 1fr); }
+      .engage-grid { grid-template-columns: 1fr 1fr; }
+      .galerie-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 220px 220px; }
+      .galerie-item.grande { grid-row: 1 / 2; }
+      .regions-grid { grid-template-columns: 1fr; gap: 48px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+
+      /* Timeline mobile : tout en colonne */
+      .timeline::before { left: 20px; }
+      .tl-item,
+      .tl-item.droite {
+        grid-template-columns: 40px 1fr;
+        grid-template-rows: auto;
+      }
+      .tl-item .tl-noeud,
+      .tl-item.droite .tl-noeud { order: 0; }
+      .tl-item .tl-gauche,
+      .tl-item.droite .tl-gauche,
+      .tl-item .tl-droite,
+      .tl-item.droite .tl-droite {
+        order: 1; grid-column: 2;
+        text-align: left; padding: 0 0 0 16px;
+      }
+      /* masquer la colonne vide */
+      .tl-item .tl-droite:empty,
+      .tl-item .tl-gauche:empty { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      nav ul, .nav-cta .btn-rouge { display: none; }
+      .burger { display: flex; }
+      .page-hero { height: 380px; }
+      .chiffres-grid { grid-template-columns: 1fr 1fr; }
+      .engage-grid { grid-template-columns: 1fr; }
+      .galerie-grid { grid-template-columns: 1fr; grid-template-rows: repeat(5, 200px); }
+      .galerie-item.grande { grid-row: 1 / 2; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bas { flex-direction: column; text-align: center; }
+    }
+
+    /* ════════════════════════
+       ANIMATIONS
+    ════════════════════════ */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    .page-hero-content .etiquette { animation: fadeUp .5s .1s ease both; }
+    .page-hero-titre               { animation: fadeUp .5s .2s ease both; }
+    .page-hero-sous                { animation: fadeUp .5s .3s ease both; }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════ HEADER ════════════════════════ -->
+  <header>
+    <div class="container">
+      <div class="nav-inner">
+
+        <a href="index.html" class="logo-link" aria-label="La Treille de Marcel – Accueil">
+         <div class="logo-mark">
+  <img src="logo.png" alt="Logo La Treille de Marcel">
+</div>
+          <div class="logo-words">
+            <strong>La Treille de Marcel</strong>
+            <span>Cave à vins · Sud-Ouest</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigation principale">
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="cave.html" aria-current="page">La Cave</a></li>
+            <li><a href="vins.html">Nos vins</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-cta">
+          <a href="vins.html" class="btn-rouge">Commander</a>
+          <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Accueil</a>
+    <a href="cave.html">La Cave</a>
+    <a href="vins.html">Nos vins</a>
+    <a href="contact.html">Contact</a>
+    <a href="vins.html" class="btn-rouge">Commander en ligne</a>
+  </div>
+
+  <main>
+
+    <!-- ════════════════════════ HERO PAGE ════════════════════════ -->
+    <section class="page-hero" aria-labelledby="page-titre">
+      <img
+        class="page-hero-img"
+        src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80&auto=format&fit=crop"
+        alt="Cave voûtée aux murs de pierre avec des rangées de bouteilles de vin"
+        loading="eager"
+      />
+
+      <!-- Fil d'Ariane -->
+      <div class="breadcrumb">
+        <div class="container">
+          <nav class="breadcrumb-inner" aria-label="Fil d'Ariane">
+            <a href="index.html">Accueil</a>
+            <span class="breadcrumb-sep" aria-hidden="true">›</span>
+            <span aria-current="page">La Cave</span>
+          </nav>
+        </div>
+      </div>
+
+      <div class="page-hero-content">
+        <div class="container">
+          <span class="etiquette">Notre histoire</span>
+          <h1 class="page-hero-titre" id="page-titre">
+            La Treille<br><em>de Marcel</em>
+          </h1>
+          <p class="page-hero-sous">Caviste indépendant depuis 15 ans dans le Sud-Ouest</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════ INTRO + CHIFFRES ════════════════════════ -->
+    <section class="section-intro" aria-labelledby="intro-titre">
+      <div class="container">
+        <div class="intro-grid">
+
+          <!-- Texte -->
+          <div class="intro-texte">
+            <span class="etiquette">Qui est Marcel ?</span>
+            <h2 class="titre-section" id="intro-titre">
+              Pas un marchand de vin.<br>Un passionné qui partage.
+            </h2>
+
+            <p>
+              <strong>Tout a commencé en 2009,</strong> dans un petit local de 40 m² au cœur du quartier.
+              Marcel venait de quitter son poste d'ingénieur pour se consacrer à ce qui l'animait depuis
+              toujours : le vin. Non pas les grandes appellations que tout le monde connaît, mais les vins
+              vrais, vivants, ceux qu'on ne trouve pas en supermarché.
+            </p>
+
+            <p>
+              Depuis, il arpente chaque année les routes du Sud-Ouest, du Languedoc et parfois
+              d'ailleurs, pour rencontrer les vignerons, goûter dans les chais, comprendre
+              le millésime. Chaque bouteille qui entre dans la cave a été choisie à la main.
+            </p>
+
+            <p>
+              Aujourd'hui La Treille de Marcel, c'est plus de 200 références, une clientèle fidèle
+              du quartier et une conviction inchangée : <strong>le bon vin ne doit pas coûter
+              une fortune, ni venir d'une grande marque.</strong>
+            </p>
+
+            <div style="margin-top: 32px;">
+              <a href="vins.html" class="btn-rouge">Voir la sélection</a>
+            </div>
+          </div>
+
+          <!-- Grille chiffres -->
+          <div>
+            <div class="chiffres-grid" aria-label="Chiffres clés de la cave">
+              <div class="chiffre-item">
+                <div class="chiffre-num">15</div>
+                <div class="chiffre-unite">ans</div>
+                <div class="chiffre-label">de passion et d'expérience en cave</div>
+              </div>
+              <div class="chiffre-item">
+                <div class="chiffre-num">200+</div>
+                <div class="chiffre-unite">références</div>
+                <div class="chiffre-label">vins sélectionnés en direct producteur</div>
+              </div>
+              <div class="chiffre-item">
+                <div class="chiffre-num">60%</div>
+                <div class="chiffre-unite">bio / nature</div>
+                <div class="chiffre-label">de la cave en agriculture biologique</div>
+              </div>
+              <div class="chiffre-item">
+                <div class="chiffre-num">40+</div>
+                <div class="chiffre-unite">domaines</div>
+                <div class="chiffre-label">vignerons indépendants partenaires</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════ TIMELINE ════════════════════════ -->
+    <section class="section-histoire" aria-labelledby="histoire-titre">
+      <div class="container">
+
+        <div class="histoire-head">
+          <span class="etiquette">Depuis le début</span>
+          <h2 class="titre-section" id="histoire-titre">15 ans d'une belle aventure</h2>
+          <div class="sep"><span class="sep-inner">l'histoire de la cave</span></div>
+        </div>
+
+        <div class="timeline" role="list">
+
+          <div class="tl-item gauche" role="listitem">
+            <div class="tl-gauche">
+              <p class="tl-annee">2009</p>
+              <h3 class="tl-titre">L'ouverture</h3>
+              <p class="tl-texte">
+                Marcel quitte l'ingénierie pour ouvrir 40 m² de cave dans le quartier.
+                Premier stock : 30 références, toutes du Sud-Ouest. Premiers clients :
+                les voisins, curieux de ce nouveau commerce à l'enseigne artisanale.
+              </p>
+            </div>
+            <div class="tl-noeud"><div class="tl-dot" aria-hidden="true"></div></div>
+            <div class="tl-droite tl-vide"></div>
+          </div>
+
+          <div class="tl-item droite" role="listitem">
+            <div class="tl-gauche tl-vide"></div>
+            <div class="tl-noeud"><div class="tl-dot" aria-hidden="true"></div></div>
+            <div class="tl-droite">
+              <p class="tl-annee">2012</p>
+              <h3 class="tl-titre">Le premier voyage vigneron</h3>
+              <p class="tl-texte">
+                Marcel prend la route pour rencontrer les producteurs en direct.
+                Il découvre le domaine Plageoles à Gaillac — une révélation. Les vins
+                naturels entrent dans la cave pour la première fois.
+              </p>
+            </div>
+          </div>
+
+          <div class="tl-item gauche" role="listitem">
+            <div class="tl-gauche">
+              <p class="tl-annee">2015</p>
+              <h3 class="tl-titre">La charte bio</h3>
+              <p class="tl-texte">
+                Face à la demande croissante, Marcel formalise ses critères de sélection :
+                plus de 50 % de la cave doit être en agriculture biologique ou biodynamique.
+                Un engagement fort, tenu depuis sans exception.
+              </p>
+            </div>
+            <div class="tl-noeud"><div class="tl-dot" aria-hidden="true"></div></div>
+            <div class="tl-droite tl-vide"></div>
+          </div>
+
+          <div class="tl-item droite" role="listitem">
+            <div class="tl-gauche tl-vide"></div>
+            <div class="tl-noeud"><div class="tl-dot" aria-hidden="true"></div></div>
+            <div class="tl-droite">
+              <p class="tl-annee">2019</p>
+              <h3 class="tl-titre">Les 10 ans, 150 références</h3>
+              <p class="tl-texte">
+                Dix ans après l'ouverture, la cave a triplé de surface et compte
+                désormais 150 références. La clientèle fidèle fête l'anniversaire
+                avec une dégustation de 40 vins organisée dans la rue.
+              </p>
+            </div>
+          </div>
+
+          <div class="tl-item gauche" role="listitem">
+            <div class="tl-gauche">
+              <p class="tl-annee">2024</p>
+              <h3 class="tl-titre">Le click &amp; collect</h3>
+              <p class="tl-texte">
+                Pour toucher une clientèle plus jeune et s'adapter aux nouveaux usages,
+                La Treille lance la commande en ligne avec retrait en boutique.
+                Sans perdre l'âme de la cave de quartier.
+              </p>
+            </div>
+            <div class="tl-noeud"><div class="tl-dot" aria-hidden="true"></div></div>
+            <div class="tl-droite tl-vide"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════ CITATION ════════════════════════ -->
+    <blockquote class="section-citation" aria-label="Citation de Marcel">
+      <div class="container">
+        <div class="citation-guillemets" aria-hidden="true">"</div>
+        <p class="citation-texte">
+          Un bon vin, c'est d'abord un vigneron honnête qui travaille bien sa terre.
+          Mon rôle, c'est de le trouver, de le comprendre, et de vous le faire découvrir.
+        </p>
+        <p class="citation-auteur">— Marcel, fondateur de La Treille de Marcel</p>
+      </div>
+    </blockquote>
+
+
+    <!-- ════════════════════════ ENGAGEMENTS ════════════════════════ -->
+    <section class="section-engagements" aria-labelledby="engage-titre">
+      <div class="container">
+
+        <div class="engage-head">
+          <span class="etiquette">Ce en quoi nous croyons</span>
+          <h2 class="titre-section" id="engage-titre">Nos engagements, sans compromis</h2>
+          <div class="sep" style="margin-top:16px;"><span class="sep-inner">notre philosophie</span></div>
+        </div>
+
+        <div class="engage-grid" role="list">
+
+          <div class="engage-card" role="listitem">
+            <div class="engage-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="engage-titre">Vins bio &amp; naturels</h3>
+            <p class="engage-texte">
+              Plus de 60 % de la cave est certifiée bio, biodynamique ou en agriculture naturelle.
+              Pas de chimie, pas d'intrants — des raisins cultivés avec respect.
+            </p>
+            <p class="engage-detail">+60 % de la cave</p>
+          </div>
+
+          <div class="engage-card" role="listitem">
+            <div class="engage-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3 class="engage-titre">Petits domaines indépendants</h3>
+            <p class="engage-texte">
+              Aucune grande marque industrielle dans nos rayons. Que des vignerons
+              artisans, souvent en famille, qui font leur vin avec leurs mains.
+            </p>
+            <p class="engage-detail">40+ domaines partenaires</p>
+          </div>
+
+          <div class="engage-card" role="listitem">
+            <div class="engage-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3 class="engage-titre">Prix justes, pour tous</h3>
+            <p class="engage-texte">
+              Le bon vin ne doit pas être réservé aux connaisseurs ou aux grandes occasions.
+              Ici, la majorité de la cave est entre 8 et 20 €, sans sacrifier la qualité.
+            </p>
+            <p class="engage-detail">De 7 € à 45 €</p>
+          </div>
+
+          <div class="engage-card" role="listitem">
+            <div class="engage-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <h3 class="engage-titre">Ancrage local, Sud-Ouest</h3>
+            <p class="engage-texte">
+              Le cœur de la sélection vient du bassin de production local : Cahors,
+              Gaillac, Fronton, Madiran, Irouléguy. Les terroirs de chez nous, d'abord.
+            </p>
+            <p class="engage-detail">60 % du Sud-Ouest</p>
+          </div>
+
+          <div class="engage-card" role="listitem">
+            <div class="engage-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <h3 class="engage-titre">Conseil personnalisé</h3>
+            <p class="engage-texte">
+              Marcel connaît ses clients et leurs goûts. Un anniversaire, un accord mets-vin,
+              un budget précis — il trouve toujours la bonne bouteille pour la bonne occasion.
+            </p>
+            <p class="engage-detail">En boutique ou en ligne</p>
+          </div>
+
+          <div class="engage-card" role="listitem">
+            <div class="engage-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3 class="engage-titre">Transparence totale</h3>
+            <p class="engage-texte">
+              Toutes nos fiches vin indiquent le domaine, la méthode de culture,
+              les intrants éventuels et l'itinéraire du raisin à la bouteille.
+              Vous savez ce que vous buvez.
+            </p>
+            <p class="engage-detail">Fiche producteur sur chaque vin</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════ GALERIE ════════════════════════ -->
+    <section class="section-galerie" aria-labelledby="galerie-titre">
+      <div class="container">
+
+        <div class="galerie-head">
+          <span class="etiquette">En images</span>
+          <h2 class="titre-section" id="galerie-titre">La cave en photos</h2>
+        </div>
+
+        <div class="galerie-grid" aria-label="Galerie photos de la cave">
+          <div class="galerie-item grande" data-label="La cave principale">
+            <img
+              src="https://images.unsplash.com/photo-1586370434639-0fe43b2d32e6?w=800&q=80&auto=format&fit=crop"
+              alt="Rayonnages de bouteilles dans la cave principale de La Treille de Marcel"
+              loading="lazy"
+            />
+          </div>
+          <div class="galerie-item" data-label="Sélection du mois">
+            <img
+              src="https://images.unsplash.com/photo-1568213816046-0ee1c42bd559?w=600&q=80&auto=format&fit=crop"
+              alt="Bouteilles de vin rouge sélectionnées par Marcel"
+              loading="lazy"
+            />
+          </div>
+          <div class="galerie-item" data-label="Vins naturels &amp; bio">
+            <img
+              src="https://images.unsplash.com/photo-1516594915697-87eb3b1c14ea?w=600&q=80&auto=format&fit=crop"
+              alt="Vins naturels et biologiques en cave"
+              loading="lazy"
+            />
+          </div>
+          <div class="galerie-item" data-label="Chez les vignerons">
+            <img
+              src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?w=600&q=80&auto=format&fit=crop"
+              alt="Marcel en visite chez un vigneron partenaire"
+              loading="lazy"
+            />
+          </div>
+          <div class="galerie-item" data-label="Dégustation en cave">
+            <img
+              src="https://images.unsplash.com/photo-1474722883778-792e7990302f?w=600&q=80&auto=format&fit=crop"
+              alt="Dégustation de vins rosés et blancs"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════ RÉGIONS ════════════════════════ -->
+    <section class="section-regions" aria-labelledby="regions-titre">
+      <div class="container">
+        <div class="regions-grid">
+
+          <!-- Liste des régions -->
+          <div>
+            <span class="etiquette">Où va Marcel ?</span>
+            <h2 class="titre-section" id="regions-titre">
+              Les régions<br>de la sélection
+            </h2>
+            <p class="sous-titre">
+              La sélection est avant tout ancrée dans le grand Sud-Ouest, avec
+              quelques escapades vers des régions coup de cœur.
+            </p>
+
+            <div class="regions-liste" role="list">
+              <div class="region-item" role="listitem">
+                <div class="region-num" aria-hidden="true">01</div>
+                <div class="region-info">
+                  <p class="region-nom">Cahors</p>
+                  <p class="region-cepages">Malbec · Merlot</p>
+                </div>
+                <div class="region-bar">
+                  <span class="region-pourcent">28 %</span>
+                  <div class="region-jauge"><div class="region-jauge-fill" style="width:28%"></div></div>
+                </div>
+              </div>
+              <div class="region-item" role="listitem">
+                <div class="region-num" aria-hidden="true">02</div>
+                <div class="region-info">
+                  <p class="region-nom">Gaillac</p>
+                  <p class="region-cepages">Mauzac · Braucol · Duras</p>
+                </div>
+                <div class="region-bar">
+                  <span class="region-pourcent">22 %</span>
+                  <div class="region-jauge"><div class="region-jauge-fill" style="width:22%"></div></div>
+                </div>
+              </div>
+              <div class="region-item" role="listitem">
+                <div class="region-num" aria-hidden="true">03</div>
+                <div class="region-info">
+                  <p class="region-nom">Fronton</p>
+                  <p class="region-cepages">Négrette · Cabernet</p>
+                </div>
+                <div class="region-bar">
+                  <span class="region-pourcent">18 %</span>
+                  <div class="region-jauge"><div class="region-jauge-fill" style="width:18%"></div></div>
+                </div>
+              </div>
+              <div class="region-item" role="listitem">
+                <div class="region-num" aria-hidden="true">04</div>
+                <div class="region-info">
+                  <p class="region-nom">Madiran</p>
+                  <p class="region-cepages">Tannat · Cabernet Franc</p>
+                </div>
+                <div class="region-bar">
+                  <span class="region-pourcent">14 %</span>
+                  <div class="region-jauge"><div class="region-jauge-fill" style="width:14%"></div></div>
+                </div>
+              </div>
+              <div class="region-item" role="listitem">
+                <div class="region-num" aria-hidden="true">05</div>
+                <div class="region-info">
+                  <p class="region-nom">Autres régions</p>
+                  <p class="region-cepages">Irouléguy · Languedoc · Jura…</p>
+                </div>
+                <div class="region-bar">
+                  <span class="region-pourcent">18 %</span>
+                  <div class="region-jauge"><div class="region-jauge-fill" style="width:18%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo + légende -->
+          <div class="regions-visuel">
+            <img
+              class="regions-photo"
+              src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=800&q=80&auto=format&fit=crop"
+              alt="Vignoble du Sud-Ouest en automne"
+              loading="lazy"
+            />
+            <div class="regions-photo-legende">
+              <strong>Cahors, vallée du Lot</strong>
+              <span>Le berceau du Malbec français — terroir de prédilection de Marcel</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════ CTA FINAL ════════════════════════ -->
+    <section class="section-cta-final" aria-labelledby="cta-titre">
+      <div class="container">
+        <h2 class="cta-final-titre" id="cta-titre">
+          Venez découvrir la cave<br>ou commandez en ligne.
+        </h2>
+        <p class="cta-final-sous">
+          La boutique est ouverte du mardi au dimanche. Ou commandez depuis chez vous
+          et passez chercher quand ça vous arrange.
+        </p>
+        <div class="cta-btns">
+          <a href="vins.html" class="btn-rouge" style="font-size:14px; padding:16px 44px;">Voir tous les vins</a>
+          <a href="contact.html" class="btn-vide" style="font-size:14px; padding:14px 42px;">Nous trouver</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ════════════════════════ FOOTER ════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+
+        <div>
+          <div style="display:flex; align-items:center; gap:13px;">
+            <div class="logo-mark">
+  <img src="logo.png" alt="Logo La Treille de Marcel">
+</div>
+            <div class="logo-words">
+              <strong style="color: var(--beige);">La Treille de Marcel</strong>
+              <span>Cave à vins · Sud-Ouest</span>
+            </div>
+          </div>
+          <p class="footer-desc">Cave à vins indépendante dans le Sud-Ouest. Petits producteurs, vins bio et naturels, sélectionnés avec soin par Marcel depuis 15 ans.</p>
+        </div>
+
+        <nav aria-label="Liens du pied de page">
+          <div class="footer-col">
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="cave.html">Notre histoire</a></li>
+              <li><a href="vins.html">Nos vins</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <address style="font-style:normal;">
+          <div class="footer-col">
+            <h4>Nous trouver</h4>
+            <ul>
+              <li>12 rue des Artisans<br>Sud-Ouest, France</li>
+              <li><a href="tel:+33500000000">05 00 00 00 00</a></li>
+              <li><a href="mailto:contact@latreille-de-marcel.fr">contact@latreille-de-marcel.fr</a></li>
+            </ul>
+            <div style="margin-top:20px;">
+              <h4>Horaires</h4>
+              <ul>
+                <li>Mar–Sam : 10h – 19h30</li>
+                <li>Dimanche : 10h – 13h</li>
+                <li style="color:rgba(244,238,224,0.35);">Lundi : fermé</li>
+              </ul>
+            </div>
+          </div>
+        </address>
+
+      </div>
+
+      <div class="footer-bas">
+        <span>© 2024 La Treille de Marcel</span>
+        <span>Site réalisé par <a href="https://amiri-studio.vercel.app/index.html">Amiri Studio</a></span>
+        <span><a href="#" style="margin-right:14px;">Mentions légales</a><a href="#">CGV</a></span>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // Menu mobile
+    const burger = document.getElementById('burger');
+    const mm = document.getElementById('mobile-menu');
+    burger.addEventListener('click', () => {
+      const o = mm.classList.toggle('open');
+      burger.setAttribute('aria-expanded', o);
+    });
+    mm.querySelectorAll('a').forEach(l => l.addEventListener('click', () => {
+      mm.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Ombre header au scroll
+    const hdr = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      hdr.style.boxShadow = scrollY > 10 ? '0 2px 16px rgba(67,15,26,0.10)' : 'none';
+    }, { passive: true });
+  </script>
+
+</body>
+</html>

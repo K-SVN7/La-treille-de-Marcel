@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="logo.png">
+  <title>Contact – La Treille de Marcel | Cave à vins Sud-Ouest</title>
+  <meta name="description" content="Contactez La Treille de Marcel : adresse, horaires, formulaire de contact. Cave à vins indépendante dans le Sud-Ouest, ouverte du mardi au dimanche." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rouge:        #6B1A2A;
+      --rouge-sombre: #430F1A;
+      --rouge-clair:  #8E3043;
+      --or:           #C4933F;
+      --or-clair:     #D9AF6A;
+      --beige:        #F4EEE0;
+      --beige-fonce:  #E3D9C6;
+      --creme:        #FAF7F0;
+      --bois:         #7A5C38;
+      --texte:        #2C1A0E;
+      --texte-moyen:  #5C3D28;
+      --texte-leger:  #9C7A5A;
+      --blanc:        #FFFFFF;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'Raleway', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--creme); color: var(--texte); line-height: 1.7; font-size: 16px; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+
+    /* ── BOUTONS ── */
+    .btn-rouge {
+      display: inline-block; background: var(--rouge); color: var(--blanc);
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      padding: 15px 36px; border: none; cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-rouge:hover { background: var(--rouge-sombre); transform: translateY(-2px); }
+    .btn-vide {
+      display: inline-block; background: transparent; color: var(--rouge);
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      padding: 13px 34px; border: 1.5px solid var(--rouge); cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .btn-vide:hover { background: var(--rouge); color: var(--blanc); }
+
+    /* ── TYPO ── */
+    .etiquette {
+      display: inline-block; font-family: var(--sans);
+      font-size: 10px; font-weight: 600; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--or); margin-bottom: 14px;
+    }
+    .titre-section {
+      font-family: var(--serif); font-size: clamp(30px, 4vw, 46px);
+      font-weight: 600; color: var(--rouge-sombre); line-height: 1.15; margin-bottom: 18px;
+    }
+    .sep { display: flex; align-items: center; gap: 14px; margin-bottom: 44px; }
+    .sep::before, .sep::after { content:''; flex:1; height:1px; background: var(--or); opacity:.35; }
+    .sep-inner { font-family: var(--serif); font-size: 18px; color: var(--or); font-style: italic; white-space: nowrap; }
+
+    /* ════════════════════════
+       HEADER
+    ════════════════════════ */
+    header {
+      position: fixed; top:0; left:0; right:0; z-index:100;
+      background: rgba(250,247,240,0.97); border-bottom: 1px solid var(--beige-fonce);
+      backdrop-filter: blur(10px);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+    .logo-link { display: flex; align-items: center; gap: 13px; }
+    .logo-mark { width: 40px; height: 40px; border: 1.5px solid var(--rouge); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo-mark svg { width: 22px; height: 22px; }
+    .logo-words { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-words strong { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--rouge-sombre); letter-spacing: .02em; }
+    .logo-words span { font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--texte-leger); }
+    nav ul { display:flex; gap:4px; list-style:none; }
+    nav ul a { font-size: 13px; font-weight: 500; color: var(--texte-moyen); padding: 8px 16px; letter-spacing: .04em; transition: color .2s; }
+    nav ul a:hover { color: var(--rouge); }
+    nav ul a[aria-current="page"] { color: var(--rouge); font-weight: 600; }
+    .burger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; }
+    .burger span { display:block; width:24px; height:1.5px; background:var(--rouge-sombre); }
+    .mobile-menu { display:none; position:fixed; top:74px; left:0; right:0; background:var(--creme); border-bottom:1px solid var(--beige-fonce); padding:20px 28px 28px; z-index:99; }
+    .mobile-menu.open { display:block; }
+    .mobile-menu a { display:block; font-size:16px; color:var(--texte); padding:13px 0; border-bottom:1px solid var(--beige-fonce); }
+    .mobile-menu .btn-rouge { margin-top:20px; width:100%; text-align:center; }
+
+    /* ════════════════════════
+       HERO PAGE
+    ════════════════════════ */
+    .page-hero { margin-top: 74px; height: 380px; position: relative; overflow: hidden; }
+    .page-hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+    .page-hero::before { content:''; position:absolute; inset:0; background:rgba(67,15,26,0.52); z-index:1; }
+    .page-hero::after  { content:''; position:absolute; inset:0; background:linear-gradient(to bottom, transparent 25%, rgba(67,15,26,0.62) 100%); z-index:2; }
+    .breadcrumb { position:absolute; top:24px; left:0; right:0; z-index:3; }
+    .breadcrumb-inner { display:flex; align-items:center; gap:8px; font-size:12px; color:rgba(244,238,224,0.6); font-weight:500; letter-spacing:.06em; }
+    .breadcrumb-inner a { color:rgba(244,238,224,0.6); transition:color .2s; }
+    .breadcrumb-inner a:hover { color:var(--beige); }
+    .page-hero-content { position:absolute; bottom:48px; left:0; right:0; z-index:3; text-align:center; }
+    .page-hero-content .etiquette { color:var(--or-clair); }
+    .page-hero-titre { font-family:var(--serif); font-size:clamp(42px,6vw,72px); font-weight:600; color:var(--blanc); line-height:1.05; margin-bottom:10px; }
+    .page-hero-titre em { font-style:italic; color:var(--or-clair); }
+    .page-hero-sous { font-size:15px; color:rgba(244,238,224,0.78); font-weight:300; letter-spacing:.04em; }
+
+    /* ════════════════════════
+       SECTION PRINCIPALE : FORM + INFOS
+    ════════════════════════ */
+    .section-contact { padding: 88px 0 100px; background: var(--creme); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 80px;
+      align-items: start;
+    }
+
+    /* ── FORMULAIRE ── */
+    .contact-form-wrap {}
+
+    .form-intro {
+      font-size: 16px; color: var(--texte-moyen);
+      line-height: 1.8; margin-bottom: 36px; max-width: 520px;
+    }
+
+    .form-row { margin-bottom: 20px; }
+    .form-row-double { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px; }
+
+    .form-row label,
+    .form-row-double label {
+      display: block; font-size: 11px; font-weight: 600;
+      letter-spacing: .10em; text-transform: uppercase;
+      color: var(--texte-moyen); margin-bottom: 8px;
+    }
+    .form-row label span { color: var(--rouge); margin-left: 2px; }
+
+    .form-row input,
+    .form-row select,
+    .form-row textarea,
+    .form-row-double input,
+    .form-row-double select {
+      width: 100%; padding: 12px 16px;
+      font-family: var(--sans); font-size: 14px; color: var(--texte);
+      background: var(--blanc); border: 1px solid var(--beige-fonce);
+      outline: none; transition: border-color .2s, box-shadow .2s;
+      appearance: none; -webkit-appearance: none;
+    }
+    .form-row input:focus,
+    .form-row select:focus,
+    .form-row textarea:focus,
+    .form-row-double input:focus {
+      border-color: var(--or);
+      box-shadow: 0 0 0 3px rgba(196,147,63,0.10);
+    }
+    .form-row textarea { resize: vertical; min-height: 130px; }
+
+    /* Sujets radio custom */
+    .sujets-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 8px; margin-top: 4px;
+    }
+    .sujet-option { position: relative; }
+    .sujet-option input[type="radio"] {
+      position: absolute; opacity: 0; width: 0; height: 0;
+    }
+    .sujet-option label {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; cursor: pointer;
+      background: var(--blanc); border: 1px solid var(--beige-fonce);
+      font-size: 13px; font-weight: 500;
+      color: var(--texte-moyen); letter-spacing: 0;
+      text-transform: none; margin-bottom: 0;
+      transition: border-color .2s, background .2s, color .2s;
+      user-select: none;
+    }
+    .sujet-option label::before {
+      content: '';
+      width: 14px; height: 14px; flex-shrink: 0;
+      border: 1.5px solid var(--beige-fonce); border-radius: 50%;
+      transition: border-color .2s, background .2s;
+    }
+    .sujet-option input:checked + label {
+      border-color: var(--rouge); color: var(--rouge-sombre);
+      background: rgba(107,26,42,0.04);
+    }
+    .sujet-option input:checked + label::before {
+      border-color: var(--rouge); background: var(--rouge);
+      box-shadow: inset 0 0 0 3px var(--blanc);
+    }
+
+    /* Bouton submit */
+    .btn-submit {
+      width: 100%; background: var(--rouge); color: var(--blanc);
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      padding: 16px; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: background .2s;
+      margin-top: 8px;
+    }
+    .btn-submit:hover { background: var(--rouge-sombre); }
+    .btn-submit svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    .form-legal {
+      font-size: 11px; color: var(--texte-leger); margin-top: 14px;
+      line-height: 1.6; text-align: center;
+    }
+
+    /* Message succès */
+    .form-succes {
+      display: none;
+      background: rgba(58,107,42,0.08); border-left: 3px solid #3A6B2A;
+      padding: 18px 20px; margin-top: 20px;
+    }
+    .form-succes p { font-size: 14px; color: #2A5A1A; line-height: 1.6; }
+    .form-succes strong { display: block; font-size: 16px; margin-bottom: 4px; }
+
+    /* ── COLONNE INFOS ── */
+    .contact-infos { display: flex; flex-direction: column; gap: 2px; }
+
+    .info-bloc {
+      background: var(--blanc);
+      border: 1px solid var(--beige-fonce);
+      padding: 28px 28px 26px;
+      transition: box-shadow .25s;
+    }
+    .info-bloc:hover { box-shadow: 0 6px 28px rgba(107,26,42,0.09); }
+
+    .info-bloc-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--beige-fonce);
+    }
+    .info-bloc-icone {
+      width: 38px; height: 38px; flex-shrink: 0;
+      border: 1px solid var(--or);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .info-bloc-icone svg { width: 16px; height: 16px; stroke: var(--or); fill: none; stroke-width: 1.8; }
+    .info-bloc-titre {
+      font-family: var(--serif); font-size: 18px; font-weight: 600;
+      color: var(--rouge-sombre);
+    }
+
+    .info-ligne {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 14px; color: var(--texte-moyen);
+      margin-bottom: 12px; line-height: 1.6;
+    }
+    .info-ligne:last-child { margin-bottom: 0; }
+    .info-ligne-label {
+      font-size: 10px; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--texte-leger);
+      flex-shrink: 0; padding-top: 2px; min-width: 56px;
+    }
+    .info-ligne a { color: var(--rouge); transition: color .2s; }
+    .info-ligne a:hover { color: var(--rouge-sombre); text-decoration: underline; }
+
+    /* Horaires bloc */
+    .horaires-table { width: 100%; border-collapse: collapse; }
+    .horaires-table tr { border-bottom: 1px solid var(--beige-fonce); }
+    .horaires-table tr:last-child { border-bottom: none; }
+    .horaires-table td { padding: 9px 0; font-size: 13px; }
+    .horaires-table td:first-child { color: var(--texte-leger); width: 110px; }
+    .horaires-table td:last-child { color: var(--texte-moyen); font-weight: 500; text-align: right; }
+    .horaires-table tr.ferme td { color: var(--texte-leger); opacity: .55; }
+    .badge-ouvert {
+      display: inline-block;
+      font-size: 10px; font-weight: 700; letter-spacing: .08em;
+      padding: 3px 9px; border-radius: 20px;
+      vertical-align: middle; margin-left: 8px;
+    }
+
+    /* Bloc réseaux sociaux */
+    .reseaux { display: flex; gap: 8px; margin-top: 4px; }
+    .reseau-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border: 1px solid var(--beige-fonce);
+      font-size: 12px; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--texte-moyen);
+      background: var(--blanc); cursor: pointer;
+      transition: border-color .2s, color .2s;
+    }
+    .reseau-btn:hover { border-color: var(--rouge); color: var(--rouge); }
+    .reseau-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    /* ════════════════════════
+       SECTION CARTE GOOGLE MAPS
+    ════════════════════════ */
+    .section-carte { background: var(--beige); padding: 0; }
+
+    .carte-header {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+
+    .carte-wrap {
+      position: relative;
+      height: 420px;
+      overflow: hidden;
+      background: var(--beige-fonce);
+    }
+    /* Placeholder carte stylisée (remplacer par un vrai iframe Google Maps) */
+    .carte-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 14px;
+      background: linear-gradient(145deg, var(--beige) 0%, var(--beige-fonce) 100%);
+      position: relative;
+    }
+    .carte-placeholder::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(196,147,63,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(196,147,63,0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .carte-marker {
+      width: 48px; height: 48px;
+      background: var(--rouge); border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(107,26,42,0.3);
+      position: relative; z-index: 2;
+    }
+    .carte-marker svg { transform: rotate(45deg); width: 20px; height: 20px; stroke: var(--blanc); fill: none; stroke-width: 2; }
+    .carte-adresse-label {
+      background: var(--blanc); border-top: 3px solid var(--rouge);
+      padding: 14px 20px; position: relative; z-index: 2;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(107,26,42,0.12);
+    }
+    .carte-adresse-label strong { display: block; font-family: var(--serif); font-size: 16px; font-weight: 600; color: var(--rouge-sombre); }
+    .carte-adresse-label span { font-size: 12px; color: var(--texte-leger); }
+
+    /* iframe Google Maps (décommenté pour utilisation réelle) */
+    .carte-iframe {
+      width: 100%; height: 100%; border: none; display: block;
+    }
+
+    .carte-cta {
+      display: flex; justify-content: center;
+      padding: 28px 0 56px;
+      background: var(--beige);
+    }
+
+    /* ════════════════════════
+       SECTION FAQ RAPIDE
+    ════════════════════════ */
+    .section-faq { padding: 88px 0; background: var(--creme); }
+    .faq-head { text-align: center; margin-bottom: 56px; }
+
+    .faq-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 2px; background: var(--beige-fonce);
+      max-width: 900px; margin: 0 auto;
+    }
+    .faq-item {
+      background: var(--blanc); padding: 28px 30px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .faq-item:hover { background: rgba(250,247,240,0.6); }
+    .faq-question {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+    }
+    .faq-q-texte {
+      font-family: var(--serif); font-size: 17px; font-weight: 600;
+      color: var(--rouge-sombre); line-height: 1.3;
+    }
+    .faq-toggle {
+      flex-shrink: 0; width: 22px; height: 22px;
+      border: 1px solid var(--beige-fonce); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--or); font-size: 16px; font-weight: 300;
+      transition: transform .25s, background .2s;
+      margin-top: 2px;
+    }
+    .faq-item.ouvert .faq-toggle { transform: rotate(45deg); background: var(--rouge); border-color: var(--rouge); color: var(--blanc); }
+    .faq-reponse {
+      font-size: 14px; color: var(--texte-moyen); line-height: 1.75;
+      max-height: 0; overflow: hidden;
+      transition: max-height .3s ease, padding .3s ease;
+      padding-top: 0;
+    }
+    .faq-item.ouvert .faq-reponse {
+      max-height: 200px;
+      padding-top: 14px;
+    }
+
+    /* ════════════════════════
+       FOOTER
+    ════════════════════════ */
+    footer { background: var(--rouge-sombre); color: rgba(244,238,224,0.7); padding: 64px 0 28px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 56px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer-desc { font-size: 13px; margin-top: 18px; line-height: 1.75; color: rgba(244,238,224,0.55); }
+    .footer-col h4 { font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--or-clair); margin-bottom: 18px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { font-size: 13px; margin-bottom: 10px; color: rgba(244,238,224,0.6); }
+    .footer-col ul a:hover { color: var(--beige); }
+    .footer-bas { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; font-size: 11px; color: rgba(244,238,224,0.35); flex-wrap: wrap; gap: 12px; }
+    .footer-bas a { color: rgba(244,238,224,0.45); }
+    .footer-bas a:hover { color: rgba(244,238,224,0.8); }
+
+    /* ════════════════════════
+       RESPONSIVE
+    ════════════════════════ */
+    @media (max-width: 1000px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 52px; }
+      .contact-infos { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      .faq-grid { grid-template-columns: 1fr; }
+      .sujets-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      nav ul, .nav-cta .btn-rouge { display: none; }
+      .burger { display: flex; }
+      .contact-infos { grid-template-columns: 1fr; }
+      .form-row-double { grid-template-columns: 1fr; }
+      .reseaux { flex-direction: column; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bas { flex-direction: column; text-align: center; }
+    }
+
+    /* Animations */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    .page-hero-content .etiquette { animation:fadeUp .5s .1s ease both; }
+    .page-hero-titre               { animation:fadeUp .5s .2s ease both; }
+    .page-hero-sous                { animation:fadeUp .5s .3s ease both; }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════ HEADER ════════════════════════ -->
+  <header>
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="logo-link" aria-label="La Treille de Marcel – Accueil">
+          <div class="logo-mark">
+  <img src="logo.png" alt="Logo La Treille de Marcel">
+</div>
+          <div class="logo-words">
+            <strong>La Treille de Marcel</strong>
+            <span>Cave à vins · Sud-Ouest</span>
+          </div>
+        </a>
+        <nav aria-label="Navigation principale">
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="cave.html">La Cave</a></li>
+            <li><a href="vins.html">Nos vins</a></li>
+            <li><a href="contact.html" aria-current="page">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-cta">
+          <a href="vins.html" class="btn-rouge">Commander</a>
+          <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Accueil</a>
+    <a href="cave.html">La Cave</a>
+    <a href="vins.html">Nos vins</a>
+    <a href="contact.html">Contact</a>
+    <a href="vins.html" class="btn-rouge">Commander en ligne</a>
+  </div>
+
+  <main>
+
+    <!-- ════════════════════════ HERO ════════════════════════ -->
+    <section class="page-hero" aria-labelledby="page-titre">
+      <img
+        class="page-hero-img"
+        src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?w=1400&q=80&auto=format&fit=crop"
+        alt="Marcel dans sa cave à vins du Sud-Ouest"
+        loading="eager"
+      />
+      <div class="breadcrumb">
+        <div class="container">
+          <nav class="breadcrumb-inner" aria-label="Fil d'Ariane">
+            <a href="index.html">Accueil</a>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page">Contact</span>
+          </nav>
+        </div>
+      </div>
+      <div class="page-hero-content">
+        <div class="container">
+          <span class="etiquette">On est là</span>
+          <h1 class="page-hero-titre" id="page-titre">Venez nous <em>rendre visite</em></h1>
+          <p class="page-hero-sous">En boutique, par téléphone ou par message — Marcel répond toujours.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════ FORMULAIRE + INFOS ════════════════════════ -->
+    <section class="section-contact" aria-labelledby="contact-titre">
+      <div class="container">
+        <div class="contact-grid">
+
+          <!-- ── FORMULAIRE ── -->
+          <div class="contact-form-wrap">
+            <span class="etiquette">Nous écrire</span>
+            <h2 class="titre-section" id="contact-titre">
+              Un message pour Marcel
+            </h2>
+            <p class="form-intro">
+              Une question sur un vin, un conseil pour un accord mets-vin, une occasion
+              particulière à célébrer ou simplement envie de dire bonjour — Marcel lit
+              tous ses messages et répond sous 24h.
+            </p>
+
+            <!--
+              ╔══════════════════════════════════════════════════╗
+              ║  FORMSPREE : remplacer l'action du formulaire    ║
+              ║  par votre URL Formspree :                        ║
+              ║  action="https://formspree.io/f/VOTRE_ID"        ║
+              ╚══════════════════════════════════════════════════╝
+            -->
+            <form
+              id="contact-form"
+              action="https://formspree.io/f/VOTRE_ID_FORMSPREE_CONTACT"
+              method="POST"
+              novalidate
+            >
+              <!-- Champ anti-spam Formspree -->
+              <input type="text" name="_gotcha" style="display:none"/>
+              <!-- Sujet du mail reçu par Marcel -->
+              <input type="hidden" name="_subject" value="Nouveau message – La Treille de Marcel"/>
+
+              <!-- Sujet -->
+              <div class="form-row">
+                <label>Sujet de votre message <span aria-hidden="true">*</span></label>
+                <div class="sujets-grid" role="radiogroup" aria-label="Choisissez un sujet">
+                  <div class="sujet-option">
+                    <input type="radio" id="sujet-conseil" name="sujet" value="Conseil vin" required/>
+                    <label for="sujet-conseil">Conseil vin</label>
+                  </div>
+                  <div class="sujet-option">
+                    <input type="radio" id="sujet-commande" name="sujet" value="Question commande"/>
+                    <label for="sujet-commande">Question commande</label>
+                  </div>
+                  <div class="sujet-option">
+                    <input type="radio" id="sujet-evenement" name="sujet" value="Événement / cadeau"/>
+                    <label for="sujet-evenement">Événement / cadeau</label>
+                  </div>
+                  <div class="sujet-option">
+                    <input type="radio" id="sujet-autre" name="sujet" value="Autre"/>
+                    <label for="sujet-autre">Autre</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row-double">
+                <div>
+                  <label for="c-prenom">Prénom <span aria-hidden="true">*</span></label>
+                  <input type="text" id="c-prenom" name="prenom" placeholder="Marie" required autocomplete="given-name"/>
+                </div>
+                <div>
+                  <label for="c-nom">Nom <span aria-hidden="true">*</span></label>
+                  <input type="text" id="c-nom" name="nom" placeholder="Dupont" required autocomplete="family-name"/>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label for="c-email">Email <span aria-hidden="true">*</span></label>
+                <input type="email" id="c-email" name="email" placeholder="marie.dupont@email.fr" required autocomplete="email"/>
+              </div>
+
+              <div class="form-row">
+                <label for="c-telephone">Téléphone <span style="color:var(--texte-leger); font-weight:400; text-transform:none; letter-spacing:0;">(optionnel)</span></label>
+                <input type="tel" id="c-telephone" name="telephone" placeholder="06 12 34 56 78" autocomplete="tel"/>
+              </div>
+
+              <div class="form-row">
+                <label for="c-message">Votre message <span aria-hidden="true">*</span></label>
+                <textarea id="c-message" name="message" placeholder="Décrivez votre besoin ou posez votre question…" required></textarea>
+              </div>
+
+              <button type="submit" class="btn-submit" id="btn-submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Envoyer mon message
+              </button>
+
+              <p class="form-legal">
+                Vos données sont utilisées uniquement pour répondre à votre message.<br>
+                Aucun démarchage, aucun stockage tiers.
+              </p>
+
+              <!-- Message de confirmation -->
+              <div class="form-succes" id="form-succes" aria-live="polite">
+                <p>
+                  <strong>Message envoyé avec succès !</strong>
+                  Marcel a bien reçu votre message et vous répondra sous 24h.
+                  À très bientôt à la cave !
+                </p>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- ── COLONNE INFOS ── -->
+          <aside class="contact-infos" aria-label="Informations pratiques">
+
+            <!-- Adresse -->
+            <div class="info-bloc">
+              <div class="info-bloc-header">
+                <div class="info-bloc-icone">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <h3 class="info-bloc-titre">Nous trouver</h3>
+              </div>
+              <div class="info-ligne">
+                <span class="info-ligne-label">Adresse</span>
+                <span>12 rue des Artisans<br>Sud-Ouest, France</span>
+              </div>
+              <div class="info-ligne">
+                <span class="info-ligne-label">Accès</span>
+                <span>À 5 min à pied du centre-ville.<br>Parking gratuit rue du Marché.</span>
+              </div>
+            </div>
+
+            <!-- Horaires -->
+            <div class="info-bloc">
+              <div class="info-bloc-header">
+                <div class="info-bloc-icone">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </div>
+                <h3 class="info-bloc-titre">
+                  Horaires
+                  <span class="badge-ouvert" id="badge-statut" aria-live="polite"></span>
+                </h3>
+              </div>
+              <table class="horaires-table" aria-label="Horaires d'ouverture">
+                <tbody>
+                  <tr><td>Mardi</td><td>10h – 13h &nbsp;/&nbsp; 15h – 19h30</td></tr>
+                  <tr><td>Mercredi</td><td>10h – 13h &nbsp;/&nbsp; 15h – 19h30</td></tr>
+                  <tr><td>Jeudi</td><td>10h – 13h &nbsp;/&nbsp; 15h – 19h30</td></tr>
+                  <tr><td>Vendredi</td><td>10h – 13h &nbsp;/&nbsp; 15h – 19h30</td></tr>
+                  <tr><td>Samedi</td><td>10h – 13h &nbsp;/&nbsp; 15h – 19h30</td></tr>
+                  <tr><td>Dimanche</td><td>10h – 13h</td></tr>
+                  <tr class="ferme"><td>Lundi</td><td>Fermé</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Téléphone & email -->
+            <div class="info-bloc">
+              <div class="info-bloc-header">
+                <div class="info-bloc-icone">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.72a16 16 0 0 0 6 6l.86-.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg>
+                </div>
+                <h3 class="info-bloc-titre">Nous appeler ou écrire</h3>
+              </div>
+              <div class="info-ligne">
+                <span class="info-ligne-label">Tél.</span>
+                <a href="tel:+33500000000">05 00 00 00 00</a>
+              </div>
+              <div class="info-ligne">
+                <span class="info-ligne-label">Email</span>
+                <a href="mailto:contact@latreille-de-marcel.fr">contact@latreille-de-marcel.fr</a>
+              </div>
+              <div class="info-ligne" style="margin-top: 16px;">
+                <span class="info-ligne-label">Réseaux</span>
+                <div class="reseaux">
+                  <a href="#" class="reseau-btn" aria-label="Page Instagram de La Treille de Marcel">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    Instagram
+                  </a>
+                  <a href="#" class="reseau-btn" aria-label="Page Facebook de La Treille de Marcel">
+                    <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    Facebook
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════ CARTE ════════════════════════ -->
+    <section class="section-carte" aria-labelledby="carte-titre">
+      <div class="carte-header">
+        <div class="container">
+          <span class="etiquette">Nous rendre visite</span>
+          <h2 class="titre-section" id="carte-titre">La cave sur la carte</h2>
+        </div>
+      </div>
+
+      <div class="carte-wrap">
+        <!--
+          ╔══════════════════════════════════════════════════════════════╗
+          ║  GOOGLE MAPS : remplacer le bloc .carte-placeholder          ║
+          ║  par l'iframe Google Maps de Marcel :                        ║
+          ║                                                              ║
+          ║  <iframe                                                     ║
+          ║    class="carte-iframe"                                      ║
+          ║    src="https://www.google.com/maps/embed?pb=VOTRE_CLE"      ║
+          ║    allowfullscreen loading="lazy"                            ║
+          ║    referrerpolicy="no-referrer-when-downgrade">              ║
+          ║  </iframe>                                                   ║
+          ╚══════════════════════════════════════════════════════════════╝
+        -->
+        <div class="carte-placeholder" aria-label="Carte de localisation – remplacer par Google Maps">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2556.1802413718847!2d-2.9040264000000002!3d47.621433200000006!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x481010ef060dce15%3A0x2604311b7d9a66ca!2sZA%20de%20TOULLBROCHE%2C%2012%20Rue%20des%20Artisans%2C%2056870%20Baden!5e1!3m2!1sfr!2sfr!4v1776422398421!5m2!1sfr!2sfr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="carte-adresse-label">
+            <strong>La Treille de Marcel</strong>
+            <span>12 rue des Artisans · Sud-Ouest, France</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="carte-cta">
+        <a
+          href="https://www.google.com/maps/search/12+rue+des+Artisans"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-vide"
+          style="font-size:13px; padding:13px 32px;"
+        >
+          Ouvrir dans Google Maps →
+        </a>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════ FAQ ════════════════════════ -->
+    <section class="section-faq" aria-labelledby="faq-titre">
+      <div class="container">
+        <div class="faq-head">
+          <span class="etiquette">Questions fréquentes</span>
+          <h2 class="titre-section" id="faq-titre">Ce qu'on nous demande souvent</h2>
+          <div class="sep" style="margin-top:16px;"><span class="sep-inner">on répond</span></div>
+        </div>
+
+        <div class="faq-grid" role="list">
+
+          <div class="faq-item" role="listitem">
+            <div class="faq-question">
+              <p class="faq-q-texte">Puis-je commander en ligne et venir le jour même ?</p>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </div>
+            <div class="faq-reponse">
+              Oui, dans la mesure du possible. Si vous passez votre commande avant 11h, Marcel fait son possible pour la préparer dans la journée. Au-delà, comptez le lendemain. Vous recevrez un email de confirmation quand c'est prêt.
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <div class="faq-question">
+              <p class="faq-q-texte">Est-ce qu'il y a de la livraison à domicile ?</p>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </div>
+            <div class="faq-reponse">
+              Pas pour l'instant. La Treille de Marcel fonctionne uniquement en retrait boutique — c'est aussi l'occasion d'échanger deux mots avec Marcel sur votre sélection. Une livraison locale pourrait être envisagée à terme.
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <div class="faq-question">
+              <p class="faq-q-texte">Je veux offrir une bouteille, vous faites des coffrets ?</p>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </div>
+            <div class="faq-reponse">
+              Absolument. Marcel prépare des coffrets cadeaux sur demande — de 2 à 6 bouteilles, avec emballage kraft et carte manuscrite. Contactez-le par téléphone ou via ce formulaire pour lui préciser le budget et l'occasion.
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <div class="faq-question">
+              <p class="faq-q-texte">Proposez-vous des dégustations en cave ?</p>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </div>
+            <div class="faq-reponse">
+              Oui, des soirées dégustation sont organisées quelques fois par an, en petit groupe. Pour être informé des prochaines dates, suivez La Treille de Marcel sur Instagram ou laissez votre email via ce formulaire.
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <div class="faq-question">
+              <p class="faq-q-texte">Mon paiement Stripe a été débité mais je n'ai pas reçu de confirmation ?</p>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </div>
+            <div class="faq-reponse">
+              Vérifiez d'abord vos spams. Si rien ne s'y trouve sous 30 minutes, contactez Marcel par téléphone au 05 00 00 00 00 en précisant le nom du vin commandé et votre email. Il vérifiera manuellement dans le dashboard Stripe.
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <div class="faq-question">
+              <p class="faq-q-texte">Puis-je annuler ou modifier une commande ?</p>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </div>
+            <div class="faq-reponse">
+              Si la commande n'est pas encore préparée, Marcel peut l'annuler et procéder au remboursement via Stripe. Contactez-le dès que possible par téléphone. En règle générale, il fait preuve de souplesse pour ses clients réguliers.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ════════════════════════ FOOTER ════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:13px;">
+            <div class="logo-mark">
+  <img src="logo.png" alt="Logo La Treille de Marcel">
+</div>
+            <div class="logo-words">
+              <strong style="color:var(--beige);">La Treille de Marcel</strong>
+              <span>Cave à vins · Sud-Ouest</span>
+            </div>
+          </div>
+          <p class="footer-desc">Cave à vins indépendante dans le Sud-Ouest. Petits producteurs, vins bio et naturels, sélectionnés avec soin par Marcel depuis 15 ans.</p>
+        </div>
+        <nav aria-label="Liens du pied de page">
+          <div class="footer-col">
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="cave.html">Notre histoire</a></li>
+              <li><a href="vins.html">Nos vins</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+        <address style="font-style:normal;">
+          <div class="footer-col">
+            <h4>Nous trouver</h4>
+            <ul>
+              <li>12 rue des Artisans<br>Sud-Ouest, France</li>
+              <li><a href="tel:+33500000000">05 00 00 00 00</a></li>
+              <li><a href="mailto:contact@latreille-de-marcel.fr">contact@latreille-de-marcel.fr</a></li>
+            </ul>
+            <div style="margin-top:20px;">
+              <h4>Horaires</h4>
+              <ul>
+                <li>Mar–Sam : 10h – 19h30</li>
+                <li>Dimanche : 10h – 13h</li>
+                <li style="color:rgba(244,238,224,0.35);">Lundi : fermé</li>
+              </ul>
+            </div>
+          </div>
+        </address>
+      </div>
+      <div class="footer-bas">
+        <span>© 2024 La Treille de Marcel</span>
+        <span>Site réalisé par <a href="https://amiri-studio.vercel.app/index.html">Amiri Studio</a></span>
+        <span><a href="#" style="margin-right:14px;">Mentions légales</a><a href="#">CGV</a></span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ════════════════════════ SCRIPTS ════════════════════════ -->
+  <script>
+    /* ── Menu mobile ── */
+    const burger = document.getElementById('burger');
+    const mm     = document.getElementById('mobile-menu');
+    burger.addEventListener('click', () => {
+      const o = mm.classList.toggle('open');
+      burger.setAttribute('aria-expanded', o);
+    });
+    mm.querySelectorAll('a').forEach(l => l.addEventListener('click', () => {
+      mm.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }));
+
+    /* Ombre header au scroll */
+    const hdr = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      hdr.style.boxShadow = scrollY > 10 ? '0 2px 16px rgba(67,15,26,0.10)' : 'none';
+    }, { passive: true });
+
+    /* ── Badge "Ouvert / Fermé" en temps réel ── */
+    (function() {
+      const badge = document.getElementById('badge-statut');
+      if (!badge) return;
+
+      const now   = new Date();
+      const jour  = now.getDay();   // 0=dim, 1=lun, 2=mar … 6=sam
+      const heure = now.getHours() + now.getMinutes() / 60;
+
+      // Lundi = fermé
+      // Dim   = 10-13
+      // Mar–Sam = 10-13 et 15-19.5
+      let ouvert = false;
+      if (jour === 0)                      ouvert = heure >= 10 && heure < 13;
+      else if (jour >= 2 && jour <= 6)     ouvert = (heure >= 10 && heure < 13) || (heure >= 15 && heure < 19.5);
+
+      badge.textContent  = ouvert ? 'Ouvert' : 'Fermé';
+      badge.style.background = ouvert ? 'rgba(58,107,42,0.12)' : 'rgba(107,26,42,0.10)';
+      badge.style.color      = ouvert ? '#2A5A1A'              : '#6B1A2A';
+      badge.style.border     = ouvert ? '1px solid rgba(58,107,42,0.25)' : '1px solid rgba(107,26,42,0.2)';
+    })();
+
+    /* ── FAQ accordion ── */
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const etaitOuvert = item.classList.contains('ouvert');
+        // Fermer tous
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('ouvert'));
+        // Ouvrir celui cliqué sauf s'il était déjà ouvert
+        if (!etaitOuvert) item.classList.add('ouvert');
+      });
+    });
+
+    /* ── Formulaire Formspree + confirmation ── */
+    const form    = document.getElementById('contact-form');
+    const succes  = document.getElementById('form-succes');
+    const btnSub  = document.getElementById('btn-submit');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      /* Validation basique */
+      const prenom  = document.getElementById('c-prenom').value.trim();
+      const nom     = document.getElementById('c-nom').value.trim();
+      const email   = document.getElementById('c-email').value.trim();
+      const message = document.getElementById('c-message').value.trim();
+      const sujet   = form.querySelector('input[name="sujet"]:checked');
+
+      if (!prenom || !nom || !email || !message || !sujet) {
+        alert('Merci de remplir tous les champs obligatoires.');
+        return;
+      }
+
+      /* Envoi Formspree */
+      btnSub.textContent = 'Envoi en cours…';
+      btnSub.disabled = true;
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        });
+
+        if (res.ok) {
+          form.reset();
+          succes.style.display = 'block';
+          succes.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          btnSub.textContent = 'Message envoyé ✓';
+        } else {
+          throw new Error('Erreur serveur');
+        }
+      } catch {
+        btnSub.disabled = false;
+        btnSub.innerHTML = '<svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Envoyer mon message';
+        alert('Une erreur est survenue. Veuillez réessayer ou nous appeler directement.');
+      }
+    });
+  </script>
+
+</body>
+</html>

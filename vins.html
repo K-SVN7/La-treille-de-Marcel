@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="logo.png">
+  <title>Nos vins – La Treille de Marcel | Commander en ligne Sud-Ouest</title>
+  <meta name="description" content="Découvrez et commandez la sélection de vins de La Treille de Marcel : rouges, blancs, rosés de petits producteurs du Sud-Ouest. Click & collect en boutique." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rouge:        #6B1A2A;
+      --rouge-sombre: #430F1A;
+      --rouge-clair:  #8E3043;
+      --or:           #C4933F;
+      --or-clair:     #D9AF6A;
+      --beige:        #F4EEE0;
+      --beige-fonce:  #E3D9C6;
+      --creme:        #FAF7F0;
+      --bois:         #7A5C38;
+      --texte:        #2C1A0E;
+      --texte-moyen:  #5C3D28;
+      --texte-leger:  #9C7A5A;
+      --blanc:        #FFFFFF;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'Raleway', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--creme); color: var(--texte); line-height: 1.7; font-size: 16px; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+
+    /* ── BOUTONS ── */
+    .btn-rouge {
+      display: inline-block; background: var(--rouge); color: var(--blanc);
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      padding: 15px 36px; border: none; cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-rouge:hover { background: var(--rouge-sombre); transform: translateY(-2px); }
+    .btn-vide {
+      display: inline-block; background: transparent; color: var(--rouge);
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      padding: 13px 34px; border: 1.5px solid var(--rouge); cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .btn-vide:hover { background: var(--rouge); color: var(--blanc); }
+
+    /* ── TYPO ── */
+    .etiquette {
+      display: inline-block; font-family: var(--sans);
+      font-size: 10px; font-weight: 600; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--or); margin-bottom: 14px;
+    }
+    .titre-section {
+      font-family: var(--serif); font-size: clamp(30px, 4vw, 46px);
+      font-weight: 600; color: var(--rouge-sombre); line-height: 1.15; margin-bottom: 18px;
+    }
+    .sep { display: flex; align-items: center; gap: 14px; margin-bottom: 44px; }
+    .sep::before, .sep::after { content:''; flex:1; height:1px; background: var(--or); opacity:.35; }
+    .sep-inner { font-family: var(--serif); font-size: 18px; color: var(--or); font-style: italic; white-space: nowrap; }
+
+    /* ════════════════════════
+       HEADER
+    ════════════════════════ */
+    header {
+      position: fixed; top:0; left:0; right:0; z-index:100;
+      background: rgba(250,247,240,0.97); border-bottom: 1px solid var(--beige-fonce);
+      backdrop-filter: blur(10px);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+    .logo-link { display: flex; align-items: center; gap: 13px; }
+    .logo-mark { width: 40px; height: 40px; border: 1.5px solid var(--rouge); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo-mark svg { width: 22px; height: 22px; }
+    .logo-words { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-words strong { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--rouge-sombre); letter-spacing: .02em; }
+    .logo-words span { font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--texte-leger); }
+    nav ul { display:flex; gap:4px; list-style:none; }
+    nav ul a { font-size: 13px; font-weight: 500; color: var(--texte-moyen); padding: 8px 16px; letter-spacing: .04em; transition: color .2s; }
+    nav ul a:hover { color: var(--rouge); }
+    nav ul a[aria-current="page"] { color: var(--rouge); font-weight: 600; }
+    .burger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; }
+    .burger span { display:block; width:24px; height:1.5px; background:var(--rouge-sombre); }
+    .mobile-menu { display:none; position:fixed; top:74px; left:0; right:0; background:var(--creme); border-bottom:1px solid var(--beige-fonce); padding:20px 28px 28px; z-index:99; }
+    .mobile-menu.open { display:block; }
+    .mobile-menu a { display:block; font-size:16px; color:var(--texte); padding:13px 0; border-bottom:1px solid var(--beige-fonce); }
+    .mobile-menu .btn-rouge { margin-top:20px; width:100%; text-align:center; }
+
+    /* ════════════════════════
+       HERO PAGE
+    ════════════════════════ */
+    .page-hero { margin-top: 74px; height: 420px; position: relative; overflow: hidden; }
+    .page-hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .page-hero::before { content:''; position:absolute; inset:0; background:rgba(67,15,26,0.50); z-index:1; }
+    .page-hero::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom, transparent 30%, rgba(67,15,26,0.65) 100%); z-index:2; }
+    .page-hero-content { position:absolute; bottom:52px; left:0; right:0; z-index:3; text-align:center; }
+    .page-hero-titre { font-family:var(--serif); font-size:clamp(42px,6vw,72px); font-weight:600; color:var(--blanc); line-height:1.05; margin-bottom:12px; }
+    .page-hero-titre em { font-style:italic; color:var(--or-clair); }
+    .page-hero-sous { font-size:15px; color:rgba(244,238,224,0.8); font-weight:300; letter-spacing:.04em; }
+    .breadcrumb { position:absolute; top:24px; left:0; right:0; z-index:3; }
+    .breadcrumb-inner { display:flex; align-items:center; gap:8px; font-size:12px; color:rgba(244,238,224,0.6); font-weight:500; letter-spacing:.06em; }
+    .breadcrumb-inner a { color:rgba(244,238,224,0.6); transition:color .2s; }
+    .breadcrumb-inner a:hover { color:var(--beige); }
+
+    /* ════════════════════════
+       BANDEAU EXPLICATION
+    ════════════════════════ */
+    .info-bar { background: var(--rouge-sombre); padding: 18px 0; }
+    .info-bar-inner { display:flex; align-items:center; justify-content:center; gap:48px; flex-wrap:wrap; }
+    .info-item { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:500; color:rgba(244,238,224,0.82); }
+    .info-item svg { width:15px; height:15px; stroke:var(--or); fill:none; stroke-width:1.8; flex-shrink:0; }
+
+    /* ════════════════════════
+       FILTRES
+    ════════════════════════ */
+    .section-filtres { padding: 44px 0 0; background: var(--creme); }
+    .filtres-inner { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; padding-bottom:32px; border-bottom:1px solid var(--beige-fonce); }
+    .filtres-titre { font-family:var(--serif); font-size:22px; font-weight:600; color:var(--rouge-sombre); }
+    .filtres-boutons { display:flex; gap:8px; flex-wrap:wrap; }
+    .filtre-btn {
+      font-family:var(--sans); font-size:12px; font-weight:600;
+      letter-spacing:.10em; text-transform:uppercase;
+      padding:8px 18px; border:1px solid var(--beige-fonce);
+      background:var(--blanc); color:var(--texte-moyen);
+      cursor:pointer; transition:all .2s;
+    }
+    .filtre-btn:hover { border-color:var(--rouge); color:var(--rouge); }
+    .filtre-btn.actif { background:var(--rouge); color:var(--blanc); border-color:var(--rouge); }
+
+    /* ════════════════════════
+       GRILLE DE VINS
+    ════════════════════════ */
+    .section-vins { padding: 40px 0 96px; background: var(--creme); }
+
+    .vins-grille {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--beige-fonce);
+    }
+
+    .vin-card {
+      background: var(--blanc);
+      display: flex; flex-direction: column;
+      transition: box-shadow .25s, transform .25s;
+    }
+    .vin-card:hover { box-shadow: 0 12px 48px rgba(107,26,42,0.13); transform:translateY(-4px); z-index:2; position:relative; }
+    .vin-card[data-type="blanc"] { --couleur-type: var(--bois); }
+    .vin-card[data-type="rose"]  { --couleur-type: #9B3A4A; }
+    .vin-card[data-type="rouge"] { --couleur-type: var(--rouge); }
+
+    .vin-img { height:220px; overflow:hidden; position:relative; }
+    .vin-img img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+    .vin-card:hover .vin-img img { transform:scale(1.05); }
+
+    .vin-badge-type {
+      position:absolute; top:16px; left:16px;
+      background:var(--couleur-type); color:var(--blanc);
+      font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+      padding:5px 12px;
+    }
+    .vin-badge-bio {
+      position:absolute; top:16px; right:16px;
+      background:rgba(255,255,255,0.92);
+      color:#3A6B2A; font-size:10px; font-weight:700;
+      letter-spacing:.10em; text-transform:uppercase;
+      padding:4px 10px; border:1px solid rgba(58,107,42,0.3);
+    }
+
+    .vin-body { padding:22px 24px 26px; flex:1; display:flex; flex-direction:column; }
+    .vin-region { font-size:10px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--or); margin-bottom:5px; }
+    .vin-nom { font-family:var(--serif); font-size:21px; font-weight:600; color:var(--rouge-sombre); line-height:1.2; margin-bottom:3px; }
+    .vin-millesime { font-family:var(--serif); font-size:14px; font-style:italic; color:var(--texte-leger); margin-bottom:12px; }
+    .vin-desc { font-size:13px; color:var(--texte-moyen); line-height:1.7; flex:1; margin-bottom:18px; }
+
+    /* Notes dégustation */
+    .vin-notes { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:18px; }
+    .vin-note-tag {
+      font-size:11px; font-weight:500; color:var(--bois);
+      background:rgba(122,92,56,0.08); border:1px solid rgba(122,92,56,0.2);
+      padding:3px 10px; border-radius:20px;
+    }
+
+    .vin-footer { display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:16px; border-top:1px solid var(--beige-fonce); }
+    .vin-prix { font-family:var(--serif); font-size:26px; font-weight:600; color:var(--rouge); }
+    .vin-prix small { font-family:var(--sans); font-size:12px; color:var(--texte-leger); font-weight:400; margin-left:3px; }
+
+    .btn-cmd {
+      background:var(--couleur-type, var(--rouge)); color:var(--blanc);
+      font-family:var(--sans); font-size:11px; font-weight:600;
+      letter-spacing:.12em; text-transform:uppercase;
+      padding:10px 20px; border:none; cursor:pointer;
+      display:inline-flex; align-items:center; gap:7px;
+      transition:filter .2s, transform .15s;
+    }
+    .btn-cmd:hover { filter:brightness(.85); transform:translateY(-1px); }
+    .btn-cmd svg { width:13px; height:13px; stroke:currentColor; fill:none; stroke-width:2; }
+
+    /* ════════════════════════
+       MODAL COMMANDE
+    ════════════════════════ */
+    .modal-overlay {
+      display:none; position:fixed; inset:0; z-index:200;
+      background:rgba(43,10,14,0.72);
+      align-items:center; justify-content:center;
+      padding:20px;
+    }
+    .modal-overlay.ouvert { display:flex; }
+
+    .modal {
+      background:var(--blanc);
+      width:100%; max-width:540px;
+      max-height:90vh; overflow-y:auto;
+      position:relative;
+      animation: modalIn .25s ease;
+    }
+    @keyframes modalIn { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+
+    .modal-header {
+      background:var(--rouge-sombre);
+      padding:28px 32px 24px;
+    }
+    .modal-etape {
+      font-size:10px; font-weight:600; letter-spacing:.18em;
+      text-transform:uppercase; color:var(--or-clair); margin-bottom:10px;
+    }
+    .modal-titre {
+      font-family:var(--serif); font-size:26px; font-weight:600;
+      color:var(--blanc); line-height:1.2; margin-bottom:6px;
+    }
+    .modal-sous { font-size:13px; color:rgba(244,238,224,0.65); }
+
+    /* Résumé vin dans la modal */
+    .modal-vin-recap {
+      display:flex; align-items:center; gap:16px;
+      background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12);
+      padding:14px 16px; margin-top:18px;
+    }
+    .modal-vin-recap-img {
+      width:48px; height:48px; object-fit:cover; flex-shrink:0;
+    }
+    .modal-vin-recap-nom { font-family:var(--serif); font-size:15px; font-weight:600; color:var(--blanc); }
+    .modal-vin-recap-prix { font-size:13px; color:var(--or-clair); margin-top:2px; }
+
+    .modal-fermer {
+      position:absolute; top:16px; right:16px;
+      background:rgba(255,255,255,0.1); border:none; cursor:pointer;
+      width:32px; height:32px; display:flex; align-items:center; justify-content:center;
+      color:rgba(244,238,224,0.7); font-size:18px; transition:background .2s;
+    }
+    .modal-fermer:hover { background:rgba(255,255,255,0.2); }
+
+    /* Formulaire */
+    .modal-form { padding:28px 32px 32px; }
+
+    .form-explication {
+      display:flex; gap:12px; align-items:flex-start;
+      background:rgba(196,147,63,0.08); border-left:3px solid var(--or);
+      padding:14px 16px; margin-bottom:24px;
+    }
+    .form-explication svg { width:16px; height:16px; stroke:var(--or); fill:none; stroke-width:2; flex-shrink:0; margin-top:1px; }
+    .form-explication p { font-size:12px; color:var(--texte-moyen); line-height:1.6; }
+    .form-explication strong { color:var(--rouge-sombre); }
+
+    .form-row { margin-bottom:18px; }
+    .form-row-double { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:18px; }
+    .form-row label, .form-row-double label {
+      display:block; font-size:11px; font-weight:600;
+      letter-spacing:.10em; text-transform:uppercase;
+      color:var(--texte-moyen); margin-bottom:7px;
+    }
+    .form-row label span, .form-row-double label span { color:var(--rouge); margin-left:2px; }
+
+    .form-row input,
+    .form-row select,
+    .form-row textarea,
+    .form-row-double input,
+    .form-row-double select {
+      width:100%; padding:11px 14px;
+      font-family:var(--sans); font-size:14px; color:var(--texte);
+      background:var(--creme); border:1px solid var(--beige-fonce);
+      outline:none; transition:border-color .2s;
+      appearance:none; -webkit-appearance:none;
+    }
+    .form-row input:focus,
+    .form-row select:focus,
+    .form-row textarea:focus,
+    .form-row-double input:focus,
+    .form-row-double select:focus {
+      border-color:var(--or);
+    }
+    .form-row textarea { resize:vertical; min-height:80px; }
+
+    /* Bouton submit */
+    .btn-submit-form {
+      width:100%; background:var(--rouge); color:var(--blanc);
+      font-family:var(--sans); font-size:13px; font-weight:600;
+      letter-spacing:.12em; text-transform:uppercase;
+      padding:16px; border:none; cursor:pointer;
+      display:flex; align-items:center; justify-content:center; gap:10px;
+      transition:background .2s;
+    }
+    .btn-submit-form:hover { background:var(--rouge-sombre); }
+    .btn-submit-form svg { width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:2; }
+
+    .form-legal {
+      font-size:11px; color:var(--texte-leger); text-align:center;
+      margin-top:12px; line-height:1.6;
+    }
+
+    /* ════════════════════════
+       SECTION COMMENT ÇA MARCHE
+    ════════════════════════ */
+    .section-collect {
+      background:var(--rouge-sombre); padding:80px 0; position:relative; overflow:hidden;
+    }
+    .section-collect::before { content:''; position:absolute; top:-80px; right:-80px; width:400px; height:400px; border:1px solid rgba(196,147,63,0.08); border-radius:50%; }
+    .collect-inner { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:rgba(255,255,255,0.06); position:relative; z-index:2; }
+    .collect-step { background:transparent; padding:36px 32px; }
+    .collect-num { font-family:var(--serif); font-size:52px; font-weight:600; color:rgba(196,147,63,0.25); line-height:1; margin-bottom:14px; }
+    .collect-titre { font-family:var(--serif); font-size:19px; font-weight:600; color:var(--beige); margin-bottom:10px; }
+    .collect-texte { font-size:13px; color:rgba(244,238,224,0.62); line-height:1.7; }
+    .collect-head { text-align:center; margin-bottom:48px; position:relative; z-index:2; }
+    .collect-head .etiquette { color:var(--or-clair); }
+    .collect-head .titre-section { color:var(--beige); }
+
+    /* ════════════════════════
+       CTA FINAL
+    ════════════════════════ */
+    .section-cta-final { padding:80px 0; background:var(--beige-fonce); text-align:center; }
+    .cta-final-titre { font-family:var(--serif); font-size:clamp(28px,4vw,44px); font-weight:600; color:var(--rouge-sombre); margin-bottom:14px; line-height:1.15; }
+    .cta-final-sous { font-size:16px; color:var(--texte-moyen); margin-bottom:36px; }
+    .cta-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+
+    /* ════════════════════════
+       FOOTER
+    ════════════════════════ */
+    footer { background:var(--rouge-sombre); color:rgba(244,238,224,0.7); padding:64px 0 28px; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:56px; padding-bottom:48px; border-bottom:1px solid rgba(255,255,255,0.1); }
+    .footer-desc { font-size:13px; margin-top:18px; line-height:1.75; color:rgba(244,238,224,0.55); }
+    .footer-col h4 { font-size:10px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--or-clair); margin-bottom:18px; }
+    .footer-col ul { list-style:none; }
+    .footer-col ul li { font-size:13px; margin-bottom:10px; color:rgba(244,238,224,0.6); }
+    .footer-col ul a:hover { color:var(--beige); }
+    .footer-bas { display:flex; align-items:center; justify-content:space-between; padding-top:24px; font-size:11px; color:rgba(244,238,224,0.35); flex-wrap:wrap; gap:12px; }
+    .footer-bas a { color:rgba(244,238,224,0.45); }
+    .footer-bas a:hover { color:rgba(244,238,224,0.8); }
+
+    /* ════════════════════════
+       RESPONSIVE
+    ════════════════════════ */
+    @media (max-width: 1000px) {
+      .vins-grille { grid-template-columns:repeat(2,1fr); }
+      .collect-inner { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      nav ul, .nav-cta .btn-rouge { display:none; }
+      .burger { display:flex; }
+      .vins-grille { grid-template-columns:1fr; }
+      .form-row-double { grid-template-columns:1fr; }
+      .modal-form, .modal-header { padding-left:20px; padding-right:20px; }
+      .footer-grid { grid-template-columns:1fr; }
+      .footer-bas { flex-direction:column; text-align:center; }
+      .filtres-inner { flex-direction:column; align-items:flex-start; }
+    }
+
+    /* Animation entrée page */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    .page-hero-content .etiquette { animation:fadeUp .5s .1s ease both; }
+    .page-hero-titre               { animation:fadeUp .5s .2s ease both; }
+    .page-hero-sous                { animation:fadeUp .5s .3s ease both; }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════ HEADER ════════════════════════ -->
+  <header>
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="logo-link" aria-label="La Treille de Marcel – Accueil">
+          <div class="logo-mark">
+  <img src="logo.png" alt="Logo La Treille de Marcel">
+</div>
+          <div class="logo-words">
+            <strong>La Treille de Marcel</strong>
+            <span>Cave à vins · Sud-Ouest</span>
+          </div>
+        </a>
+        <nav aria-label="Navigation principale">
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="cave.html">La Cave</a></li>
+            <li><a href="vins.html" aria-current="page">Nos vins</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-cta">
+          <a href="vins.html" class="btn-rouge">Commander</a>
+          <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Accueil</a>
+    <a href="cave.html">La Cave</a>
+    <a href="vins.html">Nos vins</a>
+    <a href="contact.html">Contact</a>
+    <a href="vins.html" class="btn-rouge">Commander en ligne</a>
+  </div>
+
+  <main>
+
+    <!-- ════════════════════════ HERO ════════════════════════ -->
+    <section class="page-hero" aria-labelledby="page-titre">
+      <img
+        class="page-hero-img"
+        src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1400&q=80&auto=format&fit=crop"
+        alt="Étagères de la cave La Treille de Marcel"
+        loading="eager"
+      />
+      <div class="breadcrumb">
+        <div class="container">
+          <nav class="breadcrumb-inner" aria-label="Fil d'Ariane">
+            <a href="index.html">Accueil</a>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page">Nos vins</span>
+          </nav>
+        </div>
+      </div>
+      <div class="page-hero-content">
+        <div class="container">
+          <span class="etiquette">La sélection de Marcel</span>
+          <h1 class="page-hero-titre" id="page-titre">Nos <em>vins</em></h1>
+          <p class="page-hero-sous">Commandez en ligne · Retirez en boutique</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════ BANDEAU INFO ════════════════════════ -->
+    <div class="info-bar">
+      <div class="container">
+        <div class="info-bar-inner">
+          <div class="info-item">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Paiement 100 % sécurisé via Stripe
+          </div>
+          <div class="info-item">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Retrait en boutique uniquement
+          </div>
+          <div class="info-item">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            Commande prête sous 24h
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════ FILTRES + GRILLE ════════════════════════ -->
+    <section class="section-filtres">
+      <div class="container">
+        <div class="filtres-inner">
+          <h2 class="filtres-titre">Toute la sélection</h2>
+          <div class="filtres-boutons" role="group" aria-label="Filtrer par type de vin">
+            <button class="filtre-btn actif" data-filtre="tous">Tous</button>
+            <button class="filtre-btn" data-filtre="rouge">Rouges</button>
+            <button class="filtre-btn" data-filtre="blanc">Blancs</button>
+            <button class="filtre-btn" data-filtre="rose">Rosés</button>
+            <button class="filtre-btn" data-filtre="bio">Bio / Nature</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-vins" aria-label="Liste des vins disponibles">
+      <div class="container">
+        <div class="vins-grille" id="vins-grille" role="list">
+
+          <!--
+          ╔══════════════════════════════════════════════════════════════╗
+          ║  GUIDE D'AJOUT D'UN VIN                                      ║
+          ║  Pour ajouter un vin, copier un bloc article ci-dessous      ║
+          ║  et modifier :                                                ║
+          ║  · data-type="rouge|blanc|rose"                              ║
+          ║  · data-bio="true" si bio/nature (sinon supprimer)           ║
+          ║  · data-prix="XX.XX" (le prix en chiffres, sans €)           ║
+          ║  · data-stripe="VOTRE_LIEN_STRIPE" ← URL Payment Link Stripe ║
+          ║  · data-formspree="VOTRE_ID_FORMSPREE" ← ID du formulaire    ║
+          ║  · Les textes, image, badges                                  ║
+          ╚══════════════════════════════════════════════════════════════╝
+          -->
+
+          <!-- ── VIN 1 : Château du Cèdre (rouge) ── -->
+          <article class="vin-card" role="listitem"
+            data-type="rouge"
+            data-bio="true"
+            data-prix="18.50"
+            data-stripe="https://buy.stripe.com/test_4gM6oJglq7ea0831oh3Nm02"
+            data-formspree="mojkeprl"
+            data-nom="Château du Cèdre – Grande Réserve 2019"
+            data-img="https://images.unsplash.com/photo-1568213816046-0ee1c42bd559?w=600&q=80&auto=format&fit=crop"
+          >
+            <div class="vin-img">
+              <img src="https://images.unsplash.com/photo-1568213816046-0ee1c42bd559?w=600&q=80&auto=format&fit=crop" alt="Château du Cèdre Grande Réserve 2019 – Cahors" loading="lazy"/>
+              <span class="vin-badge-type">Rouge</span>
+              <span class="vin-badge-bio">Bio</span>
+            </div>
+            <div class="vin-body">
+              <p class="vin-region">Cahors · Malbec</p>
+              <h3 class="vin-nom">Château du Cèdre</h3>
+              <p class="vin-millesime">Grande Réserve 2019</p>
+              <p class="vin-desc">Un malbec puissant et élégant, aux arômes de prune noire et de violette. Tannins soyeux, finale longue et épicée. Le roi de Cahors dans toute sa splendeur.</p>
+              <div class="vin-notes">
+                <span class="vin-note-tag">Prune noire</span>
+                <span class="vin-note-tag">Violette</span>
+                <span class="vin-note-tag">Épices</span>
+              </div>
+              <div class="vin-footer">
+                <div class="vin-prix">18,50 €<small>/ btl.</small></div>
+                <button class="btn-cmd" onclick="ouvrirModal(this.closest('.vin-card'))" aria-label="Commander Château du Cèdre">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                  Commander
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ── VIN 2 : Domaine Plageoles (blanc / nature) ── -->
+          <article class="vin-card" role="listitem"
+            data-type="blanc"
+            data-bio="true"
+            data-prix="14.00"
+            data-stripe="https://buy.stripe.com/test_00w5kF7OUbuqf2X3wp3Nm03"
+            data-formspree="mojkeprl"
+            data-nom="Domaine Plageoles – Mauzac Nature 2022"
+            data-img="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=600&q=80&auto=format&fit=crop"
+          >
+            <div class="vin-img">
+              <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=600&q=80&auto=format&fit=crop" alt="Domaine Plageoles Mauzac Nature 2022 – Gaillac" loading="lazy"/>
+              <span class="vin-badge-type">Blanc</span>
+              <span class="vin-badge-bio">Nature</span>
+            </div>
+            <div class="vin-body">
+              <p class="vin-region">Gaillac · Mauzac</p>
+              <h3 class="vin-nom">Domaine Plageoles</h3>
+              <p class="vin-millesime">Mauzac Nature 2022</p>
+              <p class="vin-desc">Un blanc nature pétillant, frais et minéral, avec des notes de pomme verte et de fleur blanche. Parfait à l'apéritif ou sur des fruits de mer.</p>
+              <div class="vin-notes">
+                <span class="vin-note-tag">Pomme verte</span>
+                <span class="vin-note-tag">Fleur blanche</span>
+                <span class="vin-note-tag">Minéral</span>
+              </div>
+              <div class="vin-footer">
+                <div class="vin-prix">14,00 €<small>/ btl.</small></div>
+                <button class="btn-cmd" onclick="ouvrirModal(this.closest('.vin-card'))" aria-label="Commander Domaine Plageoles">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                  Commander
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ── VIN 3 : Château Bellevue (rosé) ── -->
+          <article class="vin-card" role="listitem"
+            data-type="rose"
+            data-prix="11.50"
+            data-stripe="https://buy.stripe.com/test_bJedRb0ms6a65sn8QJ3Nm04"
+            data-formspree="mojkeprl"
+            data-nom="Château Bellevue – Rosé de Négrette 2023"
+            data-img="https://images.unsplash.com/photo-1474722883778-792e7990302f?w=600&q=80&auto=format&fit=crop"
+          >
+            <div class="vin-img">
+              <img src="https://images.unsplash.com/photo-1474722883778-792e7990302f?w=600&q=80&auto=format&fit=crop" alt="Château Bellevue Rosé de Négrette 2023 – Fronton" loading="lazy"/>
+              <span class="vin-badge-type">Rosé</span>
+            </div>
+            <div class="vin-body">
+              <p class="vin-region">Fronton · Négrette</p>
+              <h3 class="vin-nom">Château Bellevue</h3>
+              <p class="vin-millesime">Rosé de Négrette 2023</p>
+              <p class="vin-desc">Un rosé de caractère, fruité et vif, avec une belle rondeur en bouche. Notes de fraise des bois et de pêche blanche. Le parfait compagnon de l'été.</p>
+              <div class="vin-notes">
+                <span class="vin-note-tag">Fraise des bois</span>
+                <span class="vin-note-tag">Pêche blanche</span>
+                <span class="vin-note-tag">Fruité</span>
+              </div>
+              <div class="vin-footer">
+                <div class="vin-prix">11,50 €<small>/ btl.</small></div>
+                <button class="btn-cmd" onclick="ouvrirModal(this.closest('.vin-card'))" aria-label="Commander Château Bellevue rosé">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                  Commander
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ── VIN 4 : Madiran Château Montus ── -->
+          <article class="vin-card" role="listitem"
+            data-type="rouge"
+            data-prix="22.00"
+            data-stripe="https://buy.stripe.com/test_5kQ4gB1qweGC9IDgjb3Nm05"
+            data-formspree="mojkeprl"
+            data-nom="Château Montus – Madiran 2018"
+            data-img="https://images.unsplash.com/photo-1586370434639-0fe43b2d32e6?w=600&q=80&auto=format&fit=crop"
+          >
+            <div class="vin-img">
+              <img src="https://images.unsplash.com/photo-1586370434639-0fe43b2d32e6?w=600&q=80&auto=format&fit=crop" alt="Château Montus Madiran 2018" loading="lazy"/>
+              <span class="vin-badge-type">Rouge</span>
+            </div>
+            <div class="vin-body">
+              <p class="vin-region">Madiran · Tannat</p>
+              <h3 class="vin-nom">Château Montus</h3>
+              <p class="vin-millesime">Madiran 2018</p>
+              <p class="vin-desc">Un tannat de grande garde, dense et structuré. Arômes de fruits noirs, de cèdre et de torréfaction légère. Un vin de caractère qui s'épanouit sur un magret.</p>
+              <div class="vin-notes">
+                <span class="vin-note-tag">Fruits noirs</span>
+                <span class="vin-note-tag">Cèdre</span>
+                <span class="vin-note-tag">Structuré</span>
+              </div>
+              <div class="vin-footer">
+                <div class="vin-prix">22,00 €<small>/ btl.</small></div>
+                <button class="btn-cmd" onclick="ouvrirModal(this.closest('.vin-card'))" aria-label="Commander Château Montus">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                  Commander
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ── VIN 5 : Domaine Causse Marines (blanc bio) ── -->
+          <article class="vin-card" role="listitem"
+            data-type="blanc"
+            data-bio="true"
+            data-prix="16.50"
+            data-stripe="https://buy.stripe.com/test_00w8wR6KQ9mi2gbgjb3Nm06"
+            data-formspree="mojkeprl"
+            data-nom="Domaine Causse Marines – Peyrouzelles 2022"
+            data-img="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?w=600&q=80&auto=format&fit=crop"
+          >
+            <div class="vin-img">
+              <img src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?w=600&q=80&auto=format&fit=crop" alt="Domaine Causse Marines Peyrouzelles 2022 – Gaillac" loading="lazy"/>
+              <span class="vin-badge-type">Blanc</span>
+              <span class="vin-badge-bio">Bio</span>
+            </div>
+            <div class="vin-body">
+              <p class="vin-region">Gaillac · Loin de l'œil</p>
+              <h3 class="vin-nom">Causse Marines</h3>
+              <p class="vin-millesime">Peyrouzelles 2022</p>
+              <p class="vin-desc">Un blanc sec profond et complexe sur le cépage Loin de l'œil, typique du Gaillac. Notes d'agrumes confits, de miel et de noisette. Élevage en demi-muid.</p>
+              <div class="vin-notes">
+                <span class="vin-note-tag">Agrumes</span>
+                <span class="vin-note-tag">Miel</span>
+                <span class="vin-note-tag">Noisette</span>
+              </div>
+              <div class="vin-footer">
+                <div class="vin-prix">16,50 €<small>/ btl.</small></div>
+                <button class="btn-cmd" onclick="ouvrirModal(this.closest('.vin-card'))" aria-label="Commander Causse Marines">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                  Commander
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ── VIN 6 : Irouléguy rouge (bio) ── -->
+          <article class="vin-card" role="listitem"
+            data-type="rouge"
+            data-bio="true"
+            data-prix="19.00"
+            data-stripe="https://buy.stripe.com/test_eVq8wR4CI7eabQL6IB3Nm07"
+            data-formspree="mojkeprl"
+            data-nom="Domaine Arretxea – Haitza 2020"
+            data-img="https://images.unsplash.com/photo-1516594915697-87eb3b1c14ea?w=600&q=80&auto=format&fit=crop"
+          >
+            <div class="vin-img">
+              <img src="https://images.unsplash.com/photo-1516594915697-87eb3b1c14ea?w=600&q=80&auto=format&fit=crop" alt="Domaine Arretxea Haitza 2020 – Irouléguy" loading="lazy"/>
+              <span class="vin-badge-type">Rouge</span>
+              <span class="vin-badge-bio">Bio</span>
+            </div>
+            <div class="vin-body">
+              <p class="vin-region">Irouléguy · Tannat</p>
+              <h3 class="vin-nom">Domaine Arretxea</h3>
+              <p class="vin-millesime">Haitza 2020</p>
+              <p class="vin-desc">Un rouge basque d'exception, issu de vieilles vignes en terrasses. Tannins fermes mais élégants, bouche fraîche et longue sur les fruits rouges et les épices.</p>
+              <div class="vin-notes">
+                <span class="vin-note-tag">Fruits rouges</span>
+                <span class="vin-note-tag">Épices</span>
+                <span class="vin-note-tag">Frais</span>
+              </div>
+              <div class="vin-footer">
+                <div class="vin-prix">19,00 €<small>/ btl.</small></div>
+                <button class="btn-cmd" onclick="ouvrirModal(this.closest('.vin-card'))" aria-label="Commander Domaine Arretxea">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                  Commander
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ── VIN 7 : Fronton blanc ── -->
+          <article class="vin-card" role="listitem"
+            data-type="blanc"
+            data-prix="13.00"
+            data-stripe="https://buy.stripe.com/test_cNieVf5GMeGC7Av6IB3Nm08"
+            data-formspree="mojkeprl"
+            data-nom="Château Plaisance – Grain de Folie Douce 2023"
+            data-img="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=600&q=80&auto=format&fit=crop"
+          >
+            <div class="vin-img">
+              <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=600&q=80&auto=format&fit=crop" alt="Château Plaisance Grain de Folie Douce 2023 – Fronton" loading="lazy"/>
+              <span class="vin-badge-type">Blanc</span>
+            </div>
+            <div class="vin-body">
+              <p class="vin-region">Fronton · Sauvignon</p>
+              <h3 class="vin-nom">Château Plaisance</h3>
+              <p class="vin-millesime">Grain de Folie Douce 2023</p>
+              <p class="vin-desc">Un blanc vif et gourmand sur sauvignon. Nez explosif d'agrumes et de fruits exotiques, bouche tendue et minérale. Bel équilibre entre fraîcheur et rondeur.</p>
+              <div class="vin-notes">
+                <span class="vin-note-tag">Agrumes</span>
+                <span class="vin-note-tag">Fruits exotiques</span>
+                <span class="vin-note-tag">Minéral</span>
+              </div>
+              <div class="vin-footer">
+                <div class="vin-prix">13,00 €<small>/ btl.</small></div>
+                <button class="btn-cmd" onclick="ouvrirModal(this.closest('.vin-card'))" aria-label="Commander Château Plaisance">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                  Commander
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ── VIN 8 : Cahors rosé ── -->
+          <article class="vin-card" role="listitem"
+            data-type="rose"
+            data-prix="10.50"
+            data-stripe="https://buy.stripe.com/test_9B6bJ32uA8ie4oj0kd3Nm09"
+            data-formspree="mojkeprl"
+            data-nom="Clos Triguedina – Rosé de Malbec 2023"
+            data-img="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format&fit=crop"
+          >
+            <div class="vin-img">
+              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format&fit=crop" alt="Clos Triguedina Rosé de Malbec 2023 – Cahors" loading="lazy"/>
+              <span class="vin-badge-type">Rosé</span>
+            </div>
+            <div class="vin-body">
+              <p class="vin-region">Cahors · Malbec</p>
+              <h3 class="vin-nom">Clos Triguedina</h3>
+              <p class="vin-millesime">Rosé de Malbec 2023</p>
+              <p class="vin-desc">Un rosé de gastronomie issu du malbec, rare dans son appellation. Couleur saumonée intense, arômes de cerise et de grenade, bouche ample et saline.</p>
+              <div class="vin-notes">
+                <span class="vin-note-tag">Cerise</span>
+                <span class="vin-note-tag">Grenade</span>
+                <span class="vin-note-tag">Salin</span>
+              </div>
+              <div class="vin-footer">
+                <div class="vin-prix">10,50 €<small>/ btl.</small></div>
+                <button class="btn-cmd" onclick="ouvrirModal(this.closest('.vin-card'))" aria-label="Commander Clos Triguedina rosé">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                  Commander
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ── VIN 9 : Gaillac rouge ── -->
+          <article class="vin-card" role="listitem"
+            data-type="rouge"
+            data-bio="true"
+            data-prix="15.00"
+            data-stripe="https://buy.stripe.com/test_aFaeVf5GMfKGaMH1oh3Nm0a"
+            data-formspree="mojkeprl"
+            data-nom="Domaine des Terrisses – Braucol 2021"
+            data-img="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&q=80&auto=format&fit=crop"
+          >
+            <div class="vin-img">
+              <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&q=80&auto=format&fit=crop" alt="Domaine des Terrisses Braucol 2021 – Gaillac" loading="lazy"/>
+              <span class="vin-badge-type">Rouge</span>
+              <span class="vin-badge-bio">Bio</span>
+            </div>
+            <div class="vin-body">
+              <p class="vin-region">Gaillac · Braucol</p>
+              <h3 class="vin-nom">Domaine des Terrisses</h3>
+              <p class="vin-millesime">Braucol 2021</p>
+              <p class="vin-desc">Un rouge de Gaillac sur le cépage local Braucol, vif et digeste. Notes de framboise fraîche, de poivre et d'herbes séchées. Idéal légèrement frais sur une grillade.</p>
+              <div class="vin-notes">
+                <span class="vin-note-tag">Framboise</span>
+                <span class="vin-note-tag">Poivre</span>
+                <span class="vin-note-tag">Digeste</span>
+              </div>
+              <div class="vin-footer">
+                <div class="vin-prix">15,00 €<small>/ btl.</small></div>
+                <button class="btn-cmd" onclick="ouvrirModal(this.closest('.vin-card'))" aria-label="Commander Domaine des Terrisses">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                  Commander
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /vins-grille -->
+
+        <!-- Message aucun résultat -->
+        <p id="aucun-resultat" style="display:none; text-align:center; padding:48px 0; font-family:var(--serif); font-size:20px; color:var(--texte-leger); font-style:italic;">
+          Aucun vin ne correspond à ce filtre pour le moment.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════ COMMENT ÇA MARCHE ════════════════════════ -->
+    <section class="section-collect" aria-labelledby="collect-titre">
+      <div class="container">
+        <div class="collect-head">
+          <span class="etiquette">Le processus</span>
+          <h2 class="titre-section" id="collect-titre">Comment fonctionne<br>le click &amp; collect ?</h2>
+        </div>
+        <div class="collect-inner">
+          <div class="collect-step">
+            <div class="collect-num" aria-hidden="true">01</div>
+            <h3 class="collect-titre">Vous choisissez votre vin</h3>
+            <p class="collect-texte">Cliquez sur "Commander" sous le vin de votre choix. Un formulaire s'ouvre : renseignez votre nom, email et la date à laquelle vous souhaitez passer en boutique.</p>
+          </div>
+          <div class="collect-step">
+            <div class="collect-num" aria-hidden="true">02</div>
+            <h3 class="collect-titre">Vous payez en ligne</h3>
+            <p class="collect-texte">Vous êtes redirigé vers la page de paiement sécurisé Stripe. Choisissez votre quantité, payez par carte. Vous recevez une confirmation par email.</p>
+          </div>
+          <div class="collect-step">
+            <div class="collect-num" aria-hidden="true">03</div>
+            <h3 class="collect-titre">Marcel prépare votre commande</h3>
+            <p class="collect-texte">Marcel reçoit votre commande et la met de côté pour vous. Passez en boutique au jour et à l'heure indiqués. C'est prêt, il vous attend.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════ CTA CONTACT ════════════════════════ -->
+    <section class="section-cta-final" aria-labelledby="cta-titre">
+      <div class="container">
+        <h2 class="cta-final-titre" id="cta-titre">Un conseil avant de choisir ?</h2>
+        <p class="cta-final-sous">Marcel connaît ses vins par cœur. N'hésitez pas à lui écrire — il vous orientera vers la bonne bouteille.</p>
+        <div class="cta-btns">
+          <a href="contact.html" class="btn-rouge" style="font-size:14px; padding:16px 44px;">Contacter Marcel</a>
+          <a href="cave.html" class="btn-vide" style="font-size:14px; padding:14px 42px;">Découvrir la cave</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ════════════════════════ MODAL COMMANDE ════════════════════════ -->
+  <!--
+    La modal est alimentée dynamiquement par JS selon le vin cliqué.
+    Le formulaire pointe vers Formspree (ID_FORMSPREE_VIN_X) et,
+    après soumission, redirige vers le Payment Link Stripe du vin.
+  -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titre">
+    <div class="modal" id="modal">
+
+      <button class="modal-fermer" id="modal-fermer" aria-label="Fermer la fenêtre de commande">✕</button>
+
+      <div class="modal-header">
+        <p class="modal-etape">Étape 1 sur 2 — Votre commande</p>
+        <h2 class="modal-titre" id="modal-titre">Réserver ma bouteille</h2>
+        <p class="modal-sous">Renseignez vos informations. Vous serez ensuite redirigé vers le paiement sécurisé.</p>
+        <div class="modal-vin-recap" id="modal-vin-recap">
+          <img id="modal-vin-img" src="" alt="" class="modal-vin-recap-img"/>
+          <div>
+            <p class="modal-vin-recap-nom" id="modal-vin-nom">—</p>
+            <p class="modal-vin-recap-prix" id="modal-vin-prix-label">—</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-form">
+
+          <div class="form-explication">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <p>
+            <strong>Comment ça marche ?</strong> Remplissez vos coordonnées et votre date de passage.
+            Vous serez ensuite redirigé vers Stripe où vous choisirez la <strong>quantité</strong> et paierez en sécurité.
+          </p>
+        </div>
+
+        <!--
+          ACTION du formulaire = URL Formspree du vin sélectionné.
+          Injectée dynamiquement par JS.
+          La redirection après soumission pointe vers le Payment Link Stripe,
+          également injectée en hidden field.
+        -->
+        <form id="modal-form" method="POST" novalidate>
+
+          <!-- Champ caché : nom du vin (transmis à Marcel via Formspree) -->
+          <input type="hidden" name="vin" id="form-vin-hidden"/>
+          <!-- Champ caché : prix unitaire -->
+          <input type="hidden" name="prix_unitaire" id="form-prix-hidden"/>
+          <!-- Champ caché : lien Stripe (Formspree le transmet à Marcel dans le mail) -->
+          <input type="hidden" name="lien_paiement_stripe" id="form-stripe-hidden"/>
+          <!-- Formspree : sujet du mail reçu par Marcel -->
+          <input type="hidden" name="_subject" id="form-subject-hidden" value="Nouvelle commande – La Treille de Marcel"/>
+
+          <div class="form-row-double">
+            <div>
+              <label for="form-prenom">Prénom <span aria-hidden="true">*</span></label>
+              <input type="text" id="form-prenom" name="prenom" placeholder="Marie" required autocomplete="given-name"/>
+            </div>
+            <div>
+              <label for="form-nom">Nom <span aria-hidden="true">*</span></label>
+              <input type="text" id="form-nom" name="nom" placeholder="Dupont" required autocomplete="family-name"/>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="form-email">Email <span aria-hidden="true">*</span></label>
+            <input type="email" id="form-email" name="email" placeholder="marie.dupont@email.fr" required autocomplete="email"/>
+          </div>
+
+          <div class="form-row">
+            <label for="form-telephone">Téléphone <span style="color:var(--texte-leger); font-weight:400;">(optionnel)</span></label>
+            <input type="tel" id="form-telephone" name="telephone" placeholder="06 12 34 56 78" autocomplete="tel"/>
+          </div>
+
+          <div class="form-row">
+            <label for="form-date">Date de passage souhaitée <span aria-hidden="true">*</span></label>
+            <input type="date" id="form-date" name="date_passage" required/>
+          </div>
+
+          <div class="form-row">
+            <label for="form-heure">Créneau horaire souhaité</label>
+            <select id="form-heure" name="creneau">
+              <option value="">— Choisissez un créneau —</option>
+              <option>10h – 12h</option>
+              <option>12h – 14h</option>
+              <option>14h – 16h</option>
+              <option>16h – 18h</option>
+              <option>18h – 19h30</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="form-message">Message pour Marcel <span style="color:var(--texte-leger); font-weight:400;">(optionnel)</span></label>
+            <textarea id="form-message" name="message" placeholder="Un accord met-vin, une occasion particulière, une question sur le vin…"></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit-form">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            Valider et payer via Stripe
+          </button>
+
+          <p class="form-legal">
+            En validant, vous serez redirigé vers la page de paiement sécurisé Stripe.<br>
+            Vos données ne sont pas stockées sur ce site.
+          </p>
+
+        </form>
+      </div><!-- /modal-form -->
+    </div><!-- /modal -->
+  </div><!-- /modal-overlay -->
+
+
+  <!-- ════════════════════════ FOOTER ════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:13px;">
+            <div class="logo-mark">
+  <img src="logo.png" alt="Logo La Treille de Marcel">
+</div>
+            <div class="logo-words">
+              <strong style="color:var(--beige);">La Treille de Marcel</strong>
+              <span>Cave à vins · Sud-Ouest</span>
+            </div>
+          </div>
+          <p class="footer-desc">Cave à vins indépendante dans le Sud-Ouest. Petits producteurs, vins bio et naturels, sélectionnés avec soin par Marcel depuis 15 ans.</p>
+        </div>
+        <nav aria-label="Liens du pied de page">
+          <div class="footer-col">
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="cave.html">Notre histoire</a></li>
+              <li><a href="vins.html">Nos vins</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+        <address style="font-style:normal;">
+          <div class="footer-col">
+            <h4>Nous trouver</h4>
+            <ul>
+              <li>12 rue des Artisans<br>Sud-Ouest, France</li>
+              <li><a href="tel:+33500000000">05 00 00 00 00</a></li>
+              <li><a href="mailto:contact@latreille-de-marcel.fr">contact@latreille-de-marcel.fr</a></li>
+            </ul>
+            <div style="margin-top:20px;">
+              <h4>Horaires</h4>
+              <ul>
+                <li>Mar–Sam : 10h – 19h30</li>
+                <li>Dimanche : 10h – 13h</li>
+                <li style="color:rgba(244,238,224,0.35);">Lundi : fermé</li>
+              </ul>
+            </div>
+          </div>
+        </address>
+      </div>
+      <div class="footer-bas">
+        <span>© 2024 La Treille de Marcel</span>
+        <span>Site réalisé par <a href="#">Amiri Studio</a></span>
+        <span><a href="#" style="margin-right:14px;">Mentions légales</a><a href="#">CGV</a></span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ════════════════════════ SCRIPTS ════════════════════════ -->
+  <script>
+    /* ─────────────────────────────────────────────
+       MENU MOBILE
+    ───────────────────────────────────────────── */
+    const burger = document.getElementById('burger');
+    const mm     = document.getElementById('mobile-menu');
+    burger.addEventListener('click', () => {
+      const o = mm.classList.toggle('open');
+      burger.setAttribute('aria-expanded', o);
+    });
+    mm.querySelectorAll('a').forEach(l => l.addEventListener('click', () => {
+      mm.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }));
+
+    /* Ombre header au scroll */
+    const hdr = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      hdr.style.boxShadow = scrollY > 10 ? '0 2px 16px rgba(67,15,26,0.10)' : 'none';
+    }, { passive: true });
+
+    /* ─────────────────────────────────────────────
+       FILTRES
+    ───────────────────────────────────────────── */
+    const filtresBtns = document.querySelectorAll('.filtre-btn');
+    const vinsCards   = document.querySelectorAll('.vin-card');
+    const aucunMsg    = document.getElementById('aucun-resultat');
+
+    filtresBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Activer le bouton cliqué
+        filtresBtns.forEach(b => b.classList.remove('actif'));
+        btn.classList.add('actif');
+
+        const filtre = btn.dataset.filtre;
+        let visible = 0;
+
+        vinsCards.forEach(card => {
+          const type = card.dataset.type;
+          const bio  = card.dataset.bio === 'true';
+          let afficher = false;
+
+          if (filtre === 'tous')           afficher = true;
+          else if (filtre === 'bio')       afficher = bio;
+          else if (filtre === type)        afficher = true;
+
+          card.style.display = afficher ? '' : 'none';
+          if (afficher) visible++;
+        });
+
+        aucunMsg.style.display = visible === 0 ? 'block' : 'none';
+      });
+    });
+
+    /* ─────────────────────────────────────────────
+       MODAL COMMANDE
+    ───────────────────────────────────────────── */
+    const overlay     = document.getElementById('modal-overlay');
+    const modalFermer = document.getElementById('modal-fermer');
+    const modalForm   = document.getElementById('modal-form');
+
+    function ouvrirModal(card) {
+      const nom      = card.dataset.nom;
+      const prix     = parseFloat(card.dataset.prix);
+      const stripe   = card.dataset.stripe;
+      const formspree= card.dataset.formspree;
+      const img      = card.dataset.img;
+
+      // Remplir l'en-tête de la modal
+      document.getElementById('modal-vin-img').src = img;
+      document.getElementById('modal-vin-img').alt = nom;
+      document.getElementById('modal-vin-nom').textContent = nom;
+      document.getElementById('modal-vin-prix-label').textContent = prix.toFixed(2).replace('.', ',') + ' € / bouteille · quantité à choisir sur Stripe';
+
+      // Stocker le lien Stripe pour la redirection après soumission
+      stripeUrl = stripe;
+      // Remplir les champs cachés
+      document.getElementById('form-vin-hidden').value    = nom;
+      document.getElementById('form-prix-hidden').value   = prix.toFixed(2) + ' € / bouteille';
+      document.getElementById('form-stripe-hidden').value = stripe;
+      // Sujet du mail Marcel
+      document.getElementById('form-subject-hidden').value = 'Nouvelle commande – ' + nom;
+      // Action du formulaire = endpoint Formspree du vin
+      modalForm.action = 'https://formspree.io/f/' + formspree;
+
+      // Date min = aujourd'hui
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('form-date').min = today;
+
+      // Ouvrir
+      overlay.classList.add('ouvert');
+      document.body.style.overflow = 'hidden';
+
+      // Focus sur le premier champ
+      setTimeout(() => document.getElementById('form-prenom').focus(), 100);
+    }
+
+    function fermerModal() {
+      overlay.classList.remove('ouvert');
+      document.body.style.overflow = '';
+    }
+
+    modalFermer.addEventListener('click', fermerModal);
+    overlay.addEventListener('click', e => { if (e.target === overlay) fermerModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerModal(); });
+
+    /* ─────────────────────────────────────────────
+       SOUMISSION FETCH + REDIRECTION STRIPE
+       On envoie à Formspree en JS (fetch),
+       et dès confirmation on redirige vers Stripe.
+       Ça bypasse la limitation du plan gratuit Formspree
+       qui ne supporte pas _next vers domaine externe.
+    ───────────────────────────────────────────── */
+    let stripeUrl = '';
+
+    modalForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      /* Validation */
+      const prenom = document.getElementById('form-prenom').value.trim();
+      const nom    = document.getElementById('form-nom').value.trim();
+      const email  = document.getElementById('form-email').value.trim();
+      const date   = document.getElementById('form-date').value;
+
+      if (!prenom || !nom || !email || !date) {
+        alert('Merci de remplir tous les champs obligatoires (prénom, nom, email, date de passage).');
+        return;
+      }
+
+      /* Feedback visuel sur le bouton */
+      const btn = modalForm.querySelector('.btn-submit-form');
+      btn.disabled = true;
+      btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2"><circle cx="12" cy="12" r="10"/></svg> Envoi en cours…';
+
+      try {
+        /* Envoi à Formspree */
+        const res = await fetch(modalForm.action, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(modalForm)
+        });
+
+        if (res.ok) {
+          /* ✅ Formspree a reçu — on redirige vers Stripe */
+          window.location.href = stripeUrl;
+        } else {
+          throw new Error('Erreur Formspree');
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Valider et payer via Stripe';
+        alert('Une erreur est survenue. Vérifiez votre connexion et réessayez, ou appelez-nous au 05 00 00 00 00.');
+      }
+    });
+  </script>
+
+</body>
+</html>
